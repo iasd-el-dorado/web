@@ -17,8 +17,14 @@ const frequencies = [
 const methods = [
   { value: '', label: 'Elige un medio preferido' },
   { value: 'Transferencia bancaria', label: 'Transferencia bancaria' },
-  { value: 'En efectivo durante el culto', label: 'En efectivo durante el culto' },
-  { value: 'Coordinar con el equipo de tesorería', label: 'Coordinar con el equipo de tesorería' }
+  {
+    value: 'En efectivo durante el culto',
+    label: 'En efectivo durante el culto'
+  },
+  {
+    value: 'Coordinar con el equipo de tesorería',
+    label: 'Coordinar con el equipo de tesorería'
+  }
 ];
 ---
 
@@ -37,13 +43,14 @@ const methods = [
   >
     <input type="hidden" name="form-name" value="compromiso-donacion" />
     <p class="hidden" aria-hidden="true">
-      <label>No completes este campo: <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      <label>
+        No completes este campo:{' '}
+        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+      </label>
     </p>
 
     <p class="eyebrow text-gold-700">Compromiso de donación</p>
-    <h2
-      class="mt-3 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.03em] text-denim-900 sm:text-[2.35rem]"
-    >
+    <h2 class="mt-3 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.03em] text-denim-900 sm:text-[2.35rem]">
       Quiero ser parte de esta misión
     </h2>
     <p class="mt-3 max-w-xl text-[0.98rem] leading-relaxed text-ink-600">
@@ -56,13 +63,16 @@ const methods = [
       role="alert"
       hidden
       class="mt-6 rounded-2xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm font-medium text-clay-800"
-    >
-    </div>
+    ></div>
 
     <div class="mt-7 grid gap-5 sm:grid-cols-2">
       <div>
         <label for={p('nombre')} class="field-label">
-          Nombre <span class="text-clay-600" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span>
+          Nombre{' '}
+          <span class="text-clay-600" aria-hidden="true">
+            *
+          </span>
+          <span class="sr-only"> (obligatorio)</span>
         </label>
         <input
           id={p('nombre')}
@@ -78,12 +88,21 @@ const methods = [
           data-validate="nombre"
           aria-describedby={`${p('nombre')}-error`}
         />
-        <p id={`${p('nombre')}-error`} class="field-error" data-error-for={p('nombre')} hidden></p>
+        <p
+          id={`${p('nombre')}-error`}
+          class="field-error"
+          data-error-for={p('nombre')}
+          hidden
+        ></p>
       </div>
 
       <div>
         <label for={p('email')} class="field-label">
-          Correo electrónico <span class="text-clay-600" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span>
+          Correo electrónico{' '}
+          <span class="text-clay-600" aria-hidden="true">
+            *
+          </span>
+          <span class="sr-only"> (obligatorio)</span>
         </label>
         <input
           id={p('email')}
@@ -99,7 +118,12 @@ const methods = [
           data-validate="email"
           aria-describedby={`${p('email')}-error`}
         />
-        <p id={`${p('email')}-error`} class="field-error" data-error-for={p('email')} hidden></p>
+        <p
+          id={`${p('email')}-error`}
+          class="field-error"
+          data-error-for={p('email')}
+          hidden
+        ></p>
       </div>
 
       <div>
@@ -120,12 +144,21 @@ const methods = [
           data-validate="tel"
           aria-describedby={`${p('telefono')}-error`}
         />
-        <p id={`${p('telefono')}-error`} class="field-error" data-error-for={p('telefono')} hidden></p>
+        <p
+          id={`${p('telefono')}-error`}
+          class="field-error"
+          data-error-for={p('telefono')}
+          hidden
+        ></p>
       </div>
 
       <div>
         <label for={p('fondo')} class="field-label">
-          Destino de tu aporte <span class="text-clay-600" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span>
+          Destino de tu aporte{' '}
+          <span class="text-clay-600" aria-hidden="true">
+            *
+          </span>
+          <span class="sr-only"> (obligatorio)</span>
         </label>
         <select
           id={p('fondo')}
@@ -136,18 +169,25 @@ const methods = [
           data-validate="seleccion"
           aria-describedby={`${p('fondo')}-error`}
         >
-          {
-            donationFundOptions.map((fund) => (
-              <option value={fund.value}>{fund.label}</option>
-            ))
-          }
+          {donationFundOptions.map((fund) => (
+            <option value={fund.value}>{fund.label}</option>
+          ))}
         </select>
-        <p id={`${p('fondo')}-error`} class="field-error" data-error-for={p('fondo')} hidden></p>
+        <p
+          id={`${p('fondo')}-error`}
+          class="field-error"
+          data-error-for={p('fondo')}
+          hidden
+        ></p>
       </div>
 
       <div>
         <label for={p('frecuencia')} class="field-label">
-          Frecuencia <span class="text-clay-600" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span>
+          Frecuencia{' '}
+          <span class="text-clay-600" aria-hidden="true">
+            *
+          </span>
+          <span class="sr-only"> (obligatorio)</span>
         </label>
         <select
           id={p('frecuencia')}
@@ -158,13 +198,16 @@ const methods = [
           data-validate="seleccion"
           aria-describedby={`${p('frecuencia')}-error`}
         >
-          {
-            frequencies.map((frequency) => (
-              <option value={frequency.value}>{frequency.label}</option>
-            ))
-          }
+          {frequencies.map((frequency) => (
+            <option value={frequency.value}>{frequency.label}</option>
+          ))}
         </select>
-        <p id={`${p('frecuencia')}-error`} class="field-error" data-error-for={p('frecuencia')} hidden></p>
+        <p
+          id={`${p('frecuencia')}-error`}
+          class="field-error"
+          data-error-for={p('frecuencia')}
+          hidden
+        ></p>
       </div>
 
       <div>
@@ -173,7 +216,12 @@ const methods = [
           <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
         </label>
         <div class="relative">
-          <span class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-base text-ink-500" aria-hidden="true">$</span>
+          <span
+            class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-base text-ink-500"
+            aria-hidden="true"
+          >
+            $
+          </span>
           <input
             id={p('monto')}
             name="monto"
@@ -191,12 +239,21 @@ const methods = [
         <p id={`${p('monto')}-hint`} class="field-hint">
           Puedes dejarlo vacío si prefieres definirlo al momento de entregar.
         </p>
-        <p id={`${p('monto')}-error`} class="field-error" data-error-for={p('monto')} hidden></p>
+        <p
+          id={`${p('monto')}-error`}
+          class="field-error"
+          data-error-for={p('monto')}
+          hidden
+        ></p>
       </div>
 
       <div class="sm:col-span-2">
         <label for={p('metodo')} class="field-label">
-          ¿Cómo te gustaría entregar tu aporte? <span class="text-clay-600" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span>
+          ¿Cómo te gustaría entregar tu aporte?{' '}
+          <span class="text-clay-600" aria-hidden="true">
+            *
+          </span>
+          <span class="sr-only"> (obligatorio)</span>
         </label>
         <select
           id={p('metodo')}
@@ -207,13 +264,16 @@ const methods = [
           data-validate="seleccion"
           aria-describedby={`${p('metodo')}-error`}
         >
-          {
-            methods.map((method) => (
-              <option value={method.value}>{method.label}</option>
-            ))
-          }
+          {methods.map((method) => (
+            <option value={method.value}>{method.label}</option>
+          ))}
         </select>
-        <p id={`${p('metodo')}-error`} class="field-error" data-error-for={p('metodo')} hidden></p>
+        <p
+          id={`${p('metodo')}-error`}
+          class="field-error"
+          data-error-for={p('metodo')}
+          hidden
+        ></p>
       </div>
 
       <div class="sm:col-span-2">
@@ -244,26 +304,50 @@ const methods = [
             data-validate="consent"
             aria-describedby={`${p('consentimiento')}-error`}
           />
-          <label for={p('consentimiento')} class="text-sm leading-relaxed text-ink-700">
+          <label
+            for={p('consentimiento')}
+            class="text-sm leading-relaxed text-ink-700"
+          >
             Autorizo a IASD El Dorado a contactarme para coordinar este aporte y
-            tratar mis datos conforme a la
-            {" "}<a href="/privacidad" class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 hover:text-denim-900">política de privacidad</a>.
-            <span class="text-clay-600" aria-hidden="true">*</span>
+            tratar mis datos conforme a la{' '}
+            <a
+              href="/privacidad"
+              class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 hover:text-denim-900"
+            >
+              política de privacidad
+            </a>
+            .
+            <span class="text-clay-600" aria-hidden="true">
+              *
+            </span>
           </label>
         </div>
-        <p id={`${p('consentimiento')}-error`} class="field-error" data-error-for={p('consentimiento')} hidden></p>
+        <p
+          id={`${p('consentimiento')}-error`}
+          class="field-error"
+          data-error-for={p('consentimiento')}
+          hidden
+        ></p>
       </div>
     </div>
 
     <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <p class="text-xs leading-relaxed text-ink-500">
         Este formulario no realiza cobros ni solicita datos de tarjeta. Los
-        campos con <span class="text-clay-600" aria-hidden="true">*</span> son obligatorios.
+        campos con{' '}
+        <span class="text-clay-600" aria-hidden="true">
+          *
+        </span>{' '}
+        son obligatorios.
       </p>
       <button type="submit" class="btn btn-primary w-full shrink-0 sm:w-auto">
         <span data-submit-label>Registrar mi compromiso</span>
-        <span data-submit-icon><Icon name="heart" size={17} /></span>
-        <span data-submit-spinner hidden><Icon name="loader-circle" size={17} class="animate-spin" /></span>
+        <span data-submit-icon>
+          <Icon name="heart" size={17} />
+        </span>
+        <span data-submit-spinner hidden>
+          <Icon name="loader-circle" size={17} class="animate-spin" />
+        </span>
       </button>
     </div>
     <p class="sr-only" role="status" aria-live="polite" data-status></p>
@@ -286,7 +370,9 @@ const methods = [
     </h2>
     <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-cream-100/80">
       Registramos tu intención de apoyar
-      <strong class="font-semibold text-cream-50" data-success-fund>nuestros ministerios</strong>
+      <strong class="font-semibold text-cream-50" data-success-fund>
+        nuestros ministerios
+      </strong>
       (<span data-success-frequency>según tu preferencia</span>).
     </p>
     <ul class="mt-6 space-y-3 text-[0.95rem] leading-relaxed text-cream-100/85">
@@ -308,8 +394,13 @@ const methods = [
     <div class="mt-6 empty:hidden">
       <BankDetails variant="dark" />
     </div>
-    <p data-demo-note hidden class="mt-5 rounded-xl border border-gold-300/25 bg-gold-300/10 px-4 py-3 text-sm text-gold-200">
-      Modo demostración local: este compromiso no se envió a Netlify ni se almacenó en ningún servidor.
+    <p
+      data-demo-note
+      hidden
+      class="mt-5 rounded-xl border border-gold-300/25 bg-gold-300/10 px-4 py-3 text-sm text-gold-200"
+    >
+      Modo demostración local: este compromiso no se envió a Netlify ni se
+      almacenó en ningún servidor.
     </p>
     <button type="button" data-form-reset class="btn btn-light btn-sm mt-7">
       Registrar otro compromiso

@@ -77,7 +77,11 @@ function populateVisitDates(root: ParentNode): void {
         const option = document.createElement('option');
         option.value = iso;
         option.textContent =
-          i === 0 ? (iso === todayISO() ? `Hoy · ${label}` : `Este ${text}`) : label;
+          i === 0
+            ? iso === todayISO()
+              ? `Hoy · ${label}`
+              : `Este ${text}`
+            : label;
         select.append(option);
         date.setDate(date.getDate() + 7);
       }
@@ -238,7 +242,10 @@ function saveDemoSubmission(entry: {
   }
 }
 
-function showSuccess(form: HTMLFormElement, data: Record<string, string>): void {
+function showSuccess(
+  form: HTMLFormElement,
+  data: Record<string, string>
+): void {
   const root = form.closest<HTMLElement>('[data-form-root]');
   const success = root?.querySelector<HTMLElement>('[data-form-success]');
   if (!root || !success) return;

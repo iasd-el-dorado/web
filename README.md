@@ -84,15 +84,15 @@ pnpm build          # compila el sitio estático en dist/
 pnpm preview        # sirve dist/ localmente
 ```
 
-| Script | Qué hace |
-| --- | --- |
-| `pnpm dev` | Desarrollo con recarga en caliente. |
-| `pnpm build` | Genera el sitio estático en `dist/`. |
-| `pnpm preview` | Sirve `dist/` para revisarlo antes de publicar. |
-| `pnpm check` | Revisa tipos y errores en archivos `.astro` (`astro check`). |
-| `pnpm generate:icons` | Regenera `src/lib/icons.ts` (iconos Lucide usados) y los PNG oficiales del símbolo (`favicon-32.png`, `apple-touch-icon.png`, `icon-512.png`). |
-| `pnpm generate:og` | Captura `public/og-image.png` (1200×630) desde la página interna `/og-card`. Requiere `pnpm build` previo. |
-| `pnpm test` / `pnpm test:e2e` | Pruebas E2E (Playwright + axe-core). Compila, levanta `preview` y prueba en escritorio y móvil. |
+| Script                        | Qué hace                                                                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                    | Desarrollo con recarga en caliente.                                                                                                            |
+| `pnpm build`                  | Genera el sitio estático en `dist/`.                                                                                                           |
+| `pnpm preview`                | Sirve `dist/` para revisarlo antes de publicar.                                                                                                |
+| `pnpm check`                  | Revisa tipos y errores en archivos `.astro` (`astro check`).                                                                                   |
+| `pnpm generate:icons`         | Regenera `src/lib/icons.ts` (iconos Lucide usados) y los PNG oficiales del símbolo (`favicon-32.png`, `apple-touch-icon.png`, `icon-512.png`). |
+| `pnpm generate:og`            | Captura `public/og-image.png` (1200×630) desde la página interna `/og-card`. Requiere `pnpm build` previo.                                     |
+| `pnpm test` / `pnpm test:e2e` | Pruebas E2E (Playwright + axe-core). Compila, levanta `preview` y prueba en escritorio y móvil.                                                |
 
 ## Estructura del proyecto
 
@@ -137,21 +137,21 @@ tocar componentes ni estilos.
 
 ### `src/data/site.ts`
 
-| Campo | Uso |
-| --- | --- |
-| `name`, `legalName`, `shortName` | Nombre corto y razón usada en textos legales y JSON-LD. |
-| `url` | URL canónica usada en metadatos, JSON-LD y Open Graph. |
-| `announcement` | Barra superior de anuncio (Escuela Sabática y culto). |
-| `nav` | Enlaces del menú principal, móvil y pie. |
-| `services` | Horarios base que aparecen en Inicio, Visítanos y pie de página. |
-| `weeklyRhythm` | Ritmo semanal que se muestra en Inicio y Programas. |
-| `location` | Sector, ciudad, provincia, país, dirección exacta, referencia y URLs de mapas. |
-| `contact` | Correo, teléfono, WhatsApp y redes sociales (si están vacíos, no se muestran). |
-| `donations.funds` | Fondos o destinos de donación que se muestran en `/donar`. |
-| `donations.faqs` | Preguntas frecuentes de donaciones (también generan JSON-LD `FAQPage`). |
-| `visitFaqs` | Preguntas frecuentes de la visita (también generan JSON-LD `FAQPage`). |
-| `photoCredits` | Autor, origen, licencia y URLs del crédito de la fotografía. |
-| `contactReasons` / `donationFundOptions` | Opciones de los menús desplegables de los formularios. |
+| Campo                                    | Uso                                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------------------ |
+| `name`, `legalName`, `shortName`         | Nombre corto y razón usada en textos legales y JSON-LD.                        |
+| `url`                                    | URL canónica usada en metadatos, JSON-LD y Open Graph.                         |
+| `announcement`                           | Barra superior de anuncio (Escuela Sabática y culto).                          |
+| `nav`                                    | Enlaces del menú principal, móvil y pie.                                       |
+| `services`                               | Horarios base que aparecen en Inicio, Visítanos y pie de página.               |
+| `weeklyRhythm`                           | Ritmo semanal que se muestra en Inicio y Programas.                            |
+| `location`                               | Sector, ciudad, provincia, país, dirección exacta, referencia y URLs de mapas. |
+| `contact`                                | Correo, teléfono, WhatsApp y redes sociales (si están vacíos, no se muestran). |
+| `donations.funds`                        | Fondos o destinos de donación que se muestran en `/donar`.                     |
+| `donations.faqs`                         | Preguntas frecuentes de donaciones (también generan JSON-LD `FAQPage`).        |
+| `visitFaqs`                              | Preguntas frecuentes de la visita (también generan JSON-LD `FAQPage`).         |
+| `photoCredits`                           | Autor, origen, licencia y URLs del crédito de la fotografía.                   |
+| `contactReasons` / `donationFundOptions` | Opciones de los menús desplegables de los formularios.                         |
 
 ### `src/data/programs.ts`
 
@@ -202,16 +202,16 @@ correspondiente en OpenStreetMap y de la información pública de la página de 
 **Iglesia Adventista El Dorado UIO** (revisado el 24 de diciembre de 2026). Conviene
 que la iglesia los revise y confirme que siguen vigentes.
 
-| Dato | Valor actual | Dónde editarlo |
-| --- | --- | --- |
-| Dirección | Fray Vicente Solano y Equinoccio, esquina · Sector El Dorado, Quito | `site.location.exactAddress` en `src/data/site.ts` |
-| Coordenadas | −0.2179858, −78.4923501 | `site.location.lat` y `site.location.lng` |
-| Google Maps | `https://maps.app.goo.gl/LWp4U453mAKTDRbC9` | `site.location.mapsUrl` |
-| Waze y OpenStreetMap | Abren directamente en las coordenadas de la iglesia | `site.location.wazeUrl` y `site.location.osmUrl` |
-| Teléfono | +593 98 492 6693 | `site.contact.phone` |
-| WhatsApp | +593 98 492 6693 (el mismo móvil publicado en Facebook) | `site.contact.whatsapp` (solo dígitos: `593984926693`) |
-| Correo electrónico | iglesiaeldoradouio@gmail.com | `site.contact.email` |
-| Facebook | `https://www.facebook.com/profile.php?id=100090153173992` | `site.contact.facebook` |
+| Dato                 | Valor actual                                                        | Dónde editarlo                                         |
+| -------------------- | ------------------------------------------------------------------- | ------------------------------------------------------ |
+| Dirección            | Fray Vicente Solano y Equinoccio, esquina · Sector El Dorado, Quito | `site.location.exactAddress` en `src/data/site.ts`     |
+| Coordenadas          | −0.2179858, −78.4923501                                             | `site.location.lat` y `site.location.lng`              |
+| Google Maps          | `https://maps.app.goo.gl/LWp4U453mAKTDRbC9`                         | `site.location.mapsUrl`                                |
+| Waze y OpenStreetMap | Abren directamente en las coordenadas de la iglesia                 | `site.location.wazeUrl` y `site.location.osmUrl`       |
+| Teléfono             | +593 98 492 6693                                                    | `site.contact.phone`                                   |
+| WhatsApp             | +593 98 492 6693 (el mismo móvil publicado en Facebook)             | `site.contact.whatsapp` (solo dígitos: `593984926693`) |
+| Correo electrónico   | iglesiaeldoradouio@gmail.com                                        | `site.contact.email`                                   |
+| Facebook             | `https://www.facebook.com/profile.php?id=100090153173992`           | `site.contact.facebook`                                |
 
 - El **punto de referencia** (`site.location.reference`) sigue vacío porque no se
   inventó ninguno. Si la iglesia quiere añadir una referencia útil (un edificio o
@@ -232,28 +232,28 @@ Antes de anunciar el sitio públicamente, la iglesia local debe confirmar los
 siguientes datos. Todos son opcionales para compilar, pero conviene completarlos
 cuanto antes.
 
-| # | Dato | Dónde editarlo | Qué pasa si está vacío (comportamiento actual) |
-| --- | --- | --- | --- |
-| 1 | **Cuentas bancarias oficiales** | `site.donations.bankAccounts` (lista de `{ fund, bank, accountType, accountNumber, holder }`) | No se publican cuentas. `/donar` explica que el equipo de tesorería coordina la entrega al recibir el compromiso. |
-| 2 | **Enlace de donación en línea** (p. ej. Adventist Giving) | `site.donations.onlineUrl` | No se muestra botón externo; se usa el formulario de compromiso. |
-| 3 | **Horarios definitivos** | `site.services` y `site.weeklyRhythm` en `site.ts`; `schedule` de cada programa en `programs.ts`; `site.announcement` | Se muestran los horarios base acordados para la propuesta (ver abajo). Están marcados en la interfaz como sujetos a confirmación. |
-| 4 | **Fecha de la política de privacidad** | `updatedAt` en `src/pages/privacidad.astro` | Dice «diciembre de 2026». |
-| 5 | **Nombre de la iglesia / razón legal** | `site.legalName`, `site.name` | «Iglesia Adventista del Séptimo Día El Dorado» / «IASD El Dorado». |
-| 6 | **Otras redes sociales** (opcional) | `site.contact.instagram` y `site.contact.youtube` | No se muestran enlaces a redes que no existan. Facebook ya está activo. |
-| 7 | **Dominio definitivo** | `site.url`, `astro.config.mjs`, `public/robots.txt` y `src/pages/og-card.astro` (ver [Dominio](#dominio-pendiente-de-decisión)) | `main` usa `https://iasdeldorado.netlify.app` (demo); `feat/amplify` usa `https://iasdeldorado.com` de forma provisional. |
+| #   | Dato                                                      | Dónde editarlo                                                                                                                  | Qué pasa si está vacío (comportamiento actual)                                                                                    |
+| --- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Cuentas bancarias oficiales**                           | `site.donations.bankAccounts` (lista de `{ fund, bank, accountType, accountNumber, holder }`)                                   | No se publican cuentas. `/donar` explica que el equipo de tesorería coordina la entrega al recibir el compromiso.                 |
+| 2   | **Enlace de donación en línea** (p. ej. Adventist Giving) | `site.donations.onlineUrl`                                                                                                      | No se muestra botón externo; se usa el formulario de compromiso.                                                                  |
+| 3   | **Horarios definitivos**                                  | `site.services` y `site.weeklyRhythm` en `site.ts`; `schedule` de cada programa en `programs.ts`; `site.announcement`           | Se muestran los horarios base acordados para la propuesta (ver abajo). Están marcados en la interfaz como sujetos a confirmación. |
+| 4   | **Fecha de la política de privacidad**                    | `updatedAt` en `src/pages/privacidad.astro`                                                                                     | Dice «diciembre de 2026».                                                                                                         |
+| 5   | **Nombre de la iglesia / razón legal**                    | `site.legalName`, `site.name`                                                                                                   | «Iglesia Adventista del Séptimo Día El Dorado» / «IASD El Dorado».                                                                |
+| 6   | **Otras redes sociales** (opcional)                       | `site.contact.instagram` y `site.contact.youtube`                                                                               | No se muestran enlaces a redes que no existan. Facebook ya está activo.                                                           |
+| 7   | **Dominio definitivo**                                    | `site.url`, `astro.config.mjs`, `public/robots.txt` y `src/pages/og-card.astro` (ver [Dominio](#dominio-pendiente-de-decisión)) | `main` usa `https://iasdeldorado.netlify.app` (demo); `feat/amplify` usa `https://iasdeldorado.com` de forma provisional.         |
 
 ### Horarios base actuales (a confirmar por la iglesia)
 
-| Día | Hora | Actividad |
-| --- | --- | --- |
-| Sábado | 09:00 – 10:15 | Escuela Sabática |
-| Sábado | 10:30 – 12:00 | Culto de adoración |
-| Sábado | 15:00 | Club de Aventureros y Club de Conquistadores |
-| Sábado | 17:00 | Sociedad de Jóvenes |
-| Sábado (mensual) | 16:00 | Ministerio de la Mujer / Ministerio del Hombre |
-| Miércoles | 19:30 – 20:45 | Grupos pequeños y oración |
-| Viernes | 19:00 | Ensayos del Ministerio de Música |
-| Según calendario | — | Acción social y ADRA |
+| Día              | Hora          | Actividad                                      |
+| ---------------- | ------------- | ---------------------------------------------- |
+| Sábado           | 09:00 – 10:15 | Escuela Sabática                               |
+| Sábado           | 10:30 – 12:00 | Culto de adoración                             |
+| Sábado           | 15:00         | Club de Aventureros y Club de Conquistadores   |
+| Sábado           | 17:00         | Sociedad de Jóvenes                            |
+| Sábado (mensual) | 16:00         | Ministerio de la Mujer / Ministerio del Hombre |
+| Miércoles        | 19:30 – 20:45 | Grupos pequeños y oración                      |
+| Viernes          | 19:00         | Ensayos del Ministerio de Música               |
+| Según calendario | —             | Acción social y ADRA                           |
 
 ---
 
@@ -262,11 +262,11 @@ cuanto antes.
 El sitio tiene **tres formularios** declarados con `data-netlify="true"`, un campo
 oculto `form-name` y un honeypot `bot-field`:
 
-| `form-name` | Dónde aparece | Campos principales |
-| --- | --- | --- |
-| `contacto` | Inicio (`#contacto`) y `/contacto` | nombre, email, teléfono/WhatsApp (opcional), motivo, mensaje, consentimiento, `programa` (oculto para precargar desde programas). |
-| `plan-visita` | `/visitanos#planifica` | nombre, email, teléfono (opcional), fecha preferida (opcional; selector con «Aún no lo sé» y los próximos 8 sábados), acompañantes, primera visita, necesidades (casillas), notas, consentimiento. |
-| `compromiso-donacion` | `/donar#compromiso` | nombre, email, teléfono (opcional), fondo, frecuencia, monto aproximado (opcional), método preferido, nota, consentimiento. |
+| `form-name`           | Dónde aparece                      | Campos principales                                                                                                                                                                                 |
+| --------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `contacto`            | Inicio (`#contacto`) y `/contacto` | nombre, email, teléfono/WhatsApp (opcional), motivo, mensaje, consentimiento, `programa` (oculto para precargar desde programas).                                                                  |
+| `plan-visita`         | `/visitanos#planifica`             | nombre, email, teléfono (opcional), fecha preferida (opcional; selector con «Aún no lo sé» y los próximos 8 sábados), acompañantes, primera visita, necesidades (casillas), notas, consentimiento. |
+| `compromiso-donacion` | `/donar#compromiso`                | nombre, email, teléfono (opcional), fondo, frecuencia, monto aproximado (opcional), método preferido, nota, consentimiento.                                                                        |
 
 **Importante:** ningún formulario pide ni almacena datos de tarjeta, contraseñas ni
 claves bancarias, y no existe pasarela de pago.
@@ -462,8 +462,8 @@ pnpm test:e2e     # Playwright: escritorio 1440×900 y móvil 390×844
 
 - **Logotipo y símbolo oficiales de la IASD:** © Iglesia Adventista del Séptimo Día,
   obtenidos del CDN oficial (`cdn.adventist.org`) y usados sin modificar.
-- **Fotografía de Quito:** *Vista de Quito desde El Panecillo, Ecuador, 2015-07-22,
-  DD 60* por **Diego Delso**, licencia
+- **Fotografía de Quito:** _Vista de Quito desde El Panecillo, Ecuador, 2015-07-22,
+  DD 60_ por **Diego Delso**, licencia
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), vía
   [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vista_de_Quito_desde_El_Panecillo,_Ecuador,_2015-07-22,_DD_60.JPG).
   El crédito y el enlace a la licencia son visibles en el pie de página del sitio.

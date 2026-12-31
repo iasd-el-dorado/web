@@ -5,7 +5,12 @@ const DEMO_KEY = 'iasd-eldorado-demo-submissions';
 async function demoSubmissions(page: import('@playwright/test').Page) {
   return page.evaluate((key) => {
     const raw = window.localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as Array<{ form: string; data: Record<string, string> }>) : [];
+    return raw
+      ? (JSON.parse(raw) as Array<{
+          form: string;
+          data: Record<string, string>;
+        }>)
+      : [];
   }, DEMO_KEY);
 }
 
@@ -116,7 +121,9 @@ test.describe('Formulario de contacto', () => {
     page
   }) => {
     await page.goto('/');
-    const form = page.locator('[data-form-root="contacto"] form[data-form="contacto"]');
+    const form = page.locator(
+      '[data-form-root="contacto"] form[data-form="contacto"]'
+    );
 
     await form.locator('#inicio-contacto-nombre').fill('Luis');
     await form.locator('#inicio-contacto-email').fill('luis@correo.com');
@@ -163,7 +170,9 @@ test.describe('Formulario de contacto', () => {
 });
 
 test.describe('Formulario de plan de visita', () => {
-  test('ofrece solo sábados próximos, valida y confirma la visita', async ({ page }) => {
+  test('ofrece solo sábados próximos, valida y confirma la visita', async ({
+    page
+  }) => {
     await page.goto('/visitanos#planifica');
     const form = page.locator('form[data-form="plan-visita"]');
     const fecha = form.locator('select[name="fecha_preferida"]');
@@ -171,7 +180,9 @@ test.describe('Formulario de plan de visita', () => {
 
     const values = await fecha
       .locator('option')
-      .evaluateAll((options) => options.map((o) => (o as HTMLOptionElement).value));
+      .evaluateAll((options) =>
+        options.map((o) => (o as HTMLOptionElement).value)
+      );
     expect(values[0]).toBe('');
     const dates = values.slice(1);
     expect(dates.length).toBeGreaterThanOrEqual(8);
@@ -187,7 +198,9 @@ test.describe('Formulario de plan de visita', () => {
 
     await form.locator('#visita-nombre').fill('Daniel');
     await form.locator('#visita-email').fill('daniel@correo.com');
-    await form.locator('#visita-primera-vez').selectOption('Sí, será mi primera vez');
+    await form
+      .locator('#visita-primera-vez')
+      .selectOption('Sí, será mi primera vez');
     await fecha.selectOption(chosen);
     await form.locator('#visita-consentimiento').check();
     await form.getByLabel('Asistiré con niños').check();
@@ -229,7 +242,9 @@ test.describe('Formulario de compromiso de donación', () => {
     await form.locator('#donacion-nombre').fill('Carla');
     await form.locator('#donacion-email').fill('carla@correo.com');
     await form.locator('#donacion-frecuencia').selectOption('Mensual');
-    await form.locator('#donacion-metodo').selectOption('Transferencia bancaria');
+    await form
+      .locator('#donacion-metodo')
+      .selectOption('Transferencia bancaria');
     await form.locator('#donacion-monto').fill('abc');
     await form.locator('#donacion-consentimiento').check();
     await form.locator('button[type="submit"]').click();

@@ -89,6 +89,8 @@ try {
   await page.goto(`http://127.0.0.1:${port}/og-card/`, {
     waitUntil: 'networkidle'
   });
+  // Se ejecuta en el contexto del navegador mediante Playwright
+  // eslint-disable-next-line no-undef
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(350);
 

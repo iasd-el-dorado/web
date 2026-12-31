@@ -52,9 +52,7 @@ export function initProgramFilters(): void {
 
     if (count) {
       count.textContent =
-        value === 'todos'
-          ? plural(visible)
-          : `${plural(visible)} · ${label}`;
+        value === 'todos' ? plural(visible) : `${plural(visible)} · ${label}`;
     }
 
     if (description && desc) description.textContent = desc;

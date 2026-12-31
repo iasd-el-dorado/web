@@ -104,14 +104,10 @@ const hasReference = Boolean(site.location.reference);
   <!-- HORARIOS -->
   <section class="section bg-cream-50" id="horarios">
     <div class="shell">
-      <div
-        class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
-      >
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div class="max-w-2xl">
           <p class="eyebrow text-gold-700">Nos reunimos cada semana</p>
-          <h2
-            class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900"
-          >
+          <h2 class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900">
             Tu sábado <em class="text-denim-600">empieza aquí</em>.
           </h2>
           <p class="mt-5 text-lg leading-relaxed text-ink-600">
@@ -119,12 +115,8 @@ const hasReference = Boolean(site.location.reference);
             puedas: siempre habrá alguien para recibirte.
           </p>
         </div>
-        <div
-          class="shrink-0 rounded-2xl border border-ink-900/8 bg-cream-100 px-5 py-4 text-sm"
-        >
-          <p
-            class="text-[0.66rem] font-semibold tracking-[0.16em] text-gold-700 uppercase"
-          >
+        <div class="shrink-0 rounded-2xl border border-ink-900/8 bg-cream-100 px-5 py-4 text-sm">
+          <p class="text-[0.66rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
             Te esperamos
           </p>
           <p class="mt-1 font-display text-xl leading-tight font-medium text-denim-900">
@@ -134,16 +126,14 @@ const hasReference = Boolean(site.location.reference);
       </div>
 
       <div class="mt-12 grid gap-5 md:grid-cols-3">
-        {site.services.map((service) => <ServiceCard service={service} />)}
+        {site.services.map((service) => (
+          <ServiceCard service={service} />
+        ))}
       </div>
 
-      <div
-        class="mt-6 flex flex-col gap-4 rounded-[1.75rem] border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between sm:p-6"
-      >
+      <div class="mt-6 flex flex-col gap-4 rounded-[1.75rem] border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div class="flex items-start gap-4">
-          <span
-            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-gold-800"
-          >
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-gold-800">
             <Icon name="calendar-days" size={20} />
           </span>
           <div>
@@ -170,9 +160,7 @@ const hasReference = Boolean(site.location.reference);
     <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-5">
         <p class="eyebrow text-gold-700">Qué esperar</p>
-        <h2
-          class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900"
-        >
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
           Un sábado tranquilo, <em class="text-denim-600">sin sorpresas</em>.
         </h2>
         <p class="mt-5 text-lg leading-relaxed text-ink-600">
@@ -182,30 +170,24 @@ const hasReference = Boolean(site.location.reference);
         </p>
 
         <ul class="mt-8 space-y-3.5">
-          {
-            [
-              'Puedes asistir aunque no seas adventista.',
-              'Los niños son bienvenidos y tienen su espacio.',
-              'Las ofrendas son totalmente voluntarias.',
-              'Si llegas tarde, entra con confianza.'
-            ].map((item) => (
-              <li class="flex items-start gap-3 text-[0.98rem] text-ink-700">
-                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-denim-600 text-cream-50">
-                  <Icon name="check" size={14} />
-                </span>
-                {item}
-              </li>
-            ))
-          }
+          {[
+            'Puedes asistir aunque no seas adventista.',
+            'Los niños son bienvenidos y tienen su espacio.',
+            'Las ofrendas son totalmente voluntarias.',
+            'Si llegas tarde, entra con confianza.'
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-[0.98rem] text-ink-700">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-denim-600 text-cream-50">
+                <Icon name="check" size={14} />
+              </span>
+              {item}
+            </li>
+          ))}
         </ul>
 
-        <blockquote
-          class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.35rem] leading-snug text-denim-800 italic"
-        >
+        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.35rem] leading-snug text-denim-800 italic">
           «Me alegré cuando me dijeron: “Vamos a la casa de Jehová”.»
-          <footer
-            class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic"
-          >
+          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic">
             Salmos 122:1
           </footer>
         </blockquote>
@@ -222,30 +204,28 @@ const hasReference = Boolean(site.location.reference);
       </div>
 
       <div class="space-y-4 lg:col-span-7">
-        {
-          expected.map((step, index) => (
-            <div
-              class:list={[
-                'group flex gap-5 rounded-[1.6rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-6 sm:p-7',
-                index === 1 && 'lg:ml-8',
-                index === 2 && 'lg:ml-2',
-                index === 3 && 'lg:ml-10'
-              ]}
-            >
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
-                <Icon name={step.icon} size={22} />
-              </span>
-              <div>
-                <h3 class="font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
-                  {step.title}
-                </h3>
-                <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-600">
-                  {step.text}
-                </p>
-              </div>
+        {expected.map((step, index) => (
+          <div
+            class:list={[
+              'group flex gap-5 rounded-[1.6rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-6 sm:p-7',
+              index === 1 && 'lg:ml-8',
+              index === 2 && 'lg:ml-2',
+              index === 3 && 'lg:ml-10'
+            ]}
+          >
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
+              <Icon name={step.icon} size={22} />
+            </span>
+            <div>
+              <h3 class="font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+                {step.title}
+              </h3>
+              <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-600">
+                {step.text}
+              </p>
             </div>
-          ))
-        }
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -253,51 +233,48 @@ const hasReference = Boolean(site.location.reference);
   <!-- CÓMO LLEGAR -->
   <section class="section bg-cream-50" id="ubicacion">
     <div class="shell grid gap-5 lg:grid-cols-12">
-      <div
-        class="relative isolate overflow-hidden rounded-[2.25rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)] sm:p-10 lg:col-span-7 lg:p-12"
-      >
-        <AndeanBand
-          class="absolute inset-x-0 top-0 h-3.5 w-full text-gold-400/80"
-        />
-        <MountainLines
-          class="pointer-events-none absolute -right-44 -bottom-28 w-[64rem] max-w-none text-cream-50/[0.08]"
-        />
-        <SunMark
-          class="animate-sun pointer-events-none absolute -top-14 -right-14 h-56 w-56 text-gold-400/25"
-        />
+      <div class="relative isolate overflow-hidden rounded-[2.25rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)] sm:p-10 lg:col-span-7 lg:p-12">
+        <AndeanBand class="absolute inset-x-0 top-0 h-3.5 w-full text-gold-400/80" />
+        <MountainLines class="pointer-events-none absolute -right-44 -bottom-28 w-[64rem] max-w-none text-cream-50/[0.08]" />
+        <SunMark class="animate-sun pointer-events-none absolute -top-14 -right-14 h-56 w-56 text-gold-400/25" />
 
         <div class="relative">
           <p class="eyebrow text-gold-300">Cómo llegar</p>
-          <h2
-            class="display mt-5 max-w-xl text-[clamp(2.2rem,4.4vw,3.6rem)] text-cream-50"
-          >
+          <h2 class="display mt-5 max-w-xl text-[clamp(2.2rem,4.4vw,3.6rem)] text-cream-50">
             Estamos en el <em class="text-gold-300">sector El Dorado</em>.
           </h2>
           <p class="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-cream-100/80">
-            {site.location.sector}, {site.location.city}, {site.location.province}.
+            {site.location.sector}, {site.location.city},{' '}
+            {site.location.province}.
             {hasExactAddress
               ? ' Te esperamos allí; si tienes dudas para llegar, escríbenos y te guiamos.'
               : ' La dirección exacta y el punto de referencia se comparten al confirmar tu visita, para que llegues sin vueltas.'}
           </p>
 
-          {
-            (hasExactAddress || hasReference) && (
-              <div class="mt-6 rounded-2xl border border-cream-50/15 bg-white/[0.06] p-4 text-sm leading-relaxed text-cream-100/85">
-                {hasExactAddress && (
-                  <p class="flex items-start gap-2.5">
-                    <Icon name="map-pin" size={17} class="mt-0.5 shrink-0 text-gold-300" />
-                    <span>{site.location.exactAddress}</span>
-                  </p>
-                )}
-                {hasReference && (
-                  <p class="mt-2 flex items-start gap-2.5">
-                    <Icon name="compass" size={17} class="mt-0.5 shrink-0 text-gold-300" />
-                    <span>{site.location.reference}</span>
-                  </p>
-                )}
-              </div>
-            )
-          }
+          {(hasExactAddress || hasReference) && (
+            <div class="mt-6 rounded-2xl border border-cream-50/15 bg-white/[0.06] p-4 text-sm leading-relaxed text-cream-100/85">
+              {hasExactAddress && (
+                <p class="flex items-start gap-2.5">
+                  <Icon
+                    name="map-pin"
+                    size={17}
+                    class="mt-0.5 shrink-0 text-gold-300"
+                  />
+                  <span>{site.location.exactAddress}</span>
+                </p>
+              )}
+              {hasReference && (
+                <p class="mt-2 flex items-start gap-2.5">
+                  <Icon
+                    name="compass"
+                    size={17}
+                    class="mt-0.5 shrink-0 text-gold-300"
+                  />
+                  <span>{site.location.reference}</span>
+                </p>
+              )}
+            </div>
+          )}
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
@@ -341,37 +318,29 @@ const hasReference = Boolean(site.location.reference);
         </div>
       </div>
 
-      <div
-        class="flex flex-col rounded-[2.25rem] border border-ink-900/8 bg-white p-7 shadow-[var(--shadow-card)] sm:p-9 lg:col-span-5"
-      >
-        <span
-          class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-100 text-gold-800"
-        >
+      <div class="flex flex-col rounded-[2.25rem] border border-ink-900/8 bg-white p-7 shadow-[var(--shadow-card)] sm:p-9 lg:col-span-5">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-100 text-gold-800">
           <Icon name="footprints" size={23} />
         </span>
         <p class="eyebrow mt-6 text-gold-700">Primera vez</p>
-        <h3
-          class="mt-4 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.03em] text-denim-900"
-        >
+        <h3 class="mt-4 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.03em] text-denim-900">
           Te acompañamos <em class="font-light italic">hasta la puerta</em>.
         </h3>
 
         <ol class="mt-6 space-y-5">
-          {
-            arrivalSteps.map((step, index) => (
-              <li class="flex items-start gap-4">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-denim-600 font-display text-base font-medium text-cream-50">
-                  {index + 1}
-                </span>
-                <div>
-                  <p class="font-semibold text-ink-900">{step.title}</p>
-                  <p class="mt-1 text-sm leading-relaxed text-ink-600">
-                    {step.text}
-                  </p>
-                </div>
-              </li>
-            ))
-          }
+          {arrivalSteps.map((step, index) => (
+            <li class="flex items-start gap-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-denim-600 font-display text-base font-medium text-cream-50">
+                {index + 1}
+              </span>
+              <div>
+                <p class="font-semibold text-ink-900">{step.title}</p>
+                <p class="mt-1 text-sm leading-relaxed text-ink-600">
+                  {step.text}
+                </p>
+              </div>
+            </li>
+          ))}
         </ol>
 
         <div class="mt-auto pt-8">
@@ -393,44 +362,32 @@ const hasReference = Boolean(site.location.reference);
       <div class="lg:col-span-4">
         <div class="lg:sticky lg:top-28">
           <p class="eyebrow text-gold-700">Preguntas frecuentes</p>
-          <h2
-            class="display mt-5 text-[clamp(2.2rem,4.2vw,3.5rem)] text-denim-900"
-          >
-            Todo lo que quizá te estás <em class="text-denim-600"
-              >preguntando</em
-            >.
+          <h2 class="display mt-5 text-[clamp(2.2rem,4.2vw,3.5rem)] text-denim-900">
+            Todo lo que quizá te estás{' '}
+            <em class="text-denim-600">preguntando</em>.
           </h2>
           <p class="mt-5 text-[1.02rem] leading-relaxed text-ink-600">
             Si tu duda no está aquí, escríbenos con confianza. Preferimos
             responder antes de que te quedes con la inquietud.
           </p>
-          <a
-            href="/contacto?motivo=visitar"
-            class="link-arrow mt-6 text-sm"
-          >
+          <a href="/contacto?motivo=visitar" class="link-arrow mt-6 text-sm">
             Hacer otra pregunta
             <Icon name="arrow-up-right" size={15} />
           </a>
 
-          <div
-            class="mt-8 rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)]"
-          >
-            <p
-              class="text-[0.66rem] font-semibold tracking-[0.16em] text-gold-700 uppercase"
-            >
+          <div class="mt-8 rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)]">
+            <p class="text-[0.66rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
               Nuestros horarios
             </p>
             <ul class="mt-3 space-y-2.5">
-              {
-                shortcuts.map((item) => (
-                  <li class="flex items-baseline justify-between gap-3 text-sm">
-                    <span class="font-semibold text-ink-800">{item.value}</span>
-                    <span class="shrink-0 text-right text-ink-600">
-                      {item.label}
-                    </span>
-                  </li>
-                ))
-              }
+              {shortcuts.map((item) => (
+                <li class="flex items-baseline justify-between gap-3 text-sm">
+                  <span class="font-semibold text-ink-800">{item.value}</span>
+                  <span class="shrink-0 text-right text-ink-600">
+                    {item.label}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -450,9 +407,7 @@ const hasReference = Boolean(site.location.reference);
     <div class="shell grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
       <div class="lg:col-span-5 lg:sticky lg:top-28">
         <p class="eyebrow text-gold-700">Planifica tu visita</p>
-        <h2
-          class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900"
-        >
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
           Tu primer sábado, <em class="text-denim-600">sin nervios</em>.
         </h2>
         <p class="mt-5 text-lg leading-relaxed text-ink-600">
@@ -462,33 +417,29 @@ const hasReference = Boolean(site.location.reference);
         </p>
 
         <ul class="mt-7 space-y-3.5">
-          {
-            [
-              'Te confirmamos tu visita y te ayudamos a llegar.',
-              'Si lo necesitas, te esperamos en la entrada.',
-              'Si vienes con niños, nos preparamos para recibirlos.',
-              'No compartiremos tus datos con nadie más.'
-            ].map((item) => (
-              <li class="flex items-start gap-3 text-[0.98rem] text-ink-700">
-                <Icon name="check" size={18} class="mt-0.5 shrink-0 text-gold-700" />
-                {item}
-              </li>
-            ))
-          }
+          {[
+            'Te confirmamos tu visita y te ayudamos a llegar.',
+            'Si lo necesitas, te esperamos en la entrada.',
+            'Si vienes con niños, nos preparamos para recibirlos.',
+            'No compartiremos tus datos con nadie más.'
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-[0.98rem] text-ink-700">
+              <Icon
+                name="check"
+                size={18}
+                class="mt-0.5 shrink-0 text-gold-700"
+              />
+              {item}
+            </li>
+          ))}
         </ul>
 
-        <div
-          class="mt-8 flex items-center gap-4 rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)]"
-        >
-          <span
-            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-denim-50 text-denim-700"
-          >
+        <div class="mt-8 flex items-center gap-4 rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)]">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-denim-50 text-denim-700">
             <Icon name="clock" size={20} />
           </span>
           <div>
-            <p
-              class="text-[0.64rem] font-semibold tracking-[0.16em] text-gold-700 uppercase"
-            >
+            <p class="text-[0.64rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
               Te esperamos
             </p>
             <p class="font-display text-lg leading-tight font-medium text-denim-900">
@@ -497,14 +448,10 @@ const hasReference = Boolean(site.location.reference);
           </div>
         </div>
 
-        <blockquote
-          class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.3rem] leading-snug text-denim-800 italic"
-        >
+        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.3rem] leading-snug text-denim-800 italic">
           «Venid a mí todos los que estáis trabajados y cargados, y yo os haré
           descansar.»
-          <footer
-            class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic"
-          >
+          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic">
             Mateo 11:28
           </footer>
         </blockquote>

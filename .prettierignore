@@ -1,0 +1,11 @@
+dist/
+.astro/
+node_modules/
+pnpm-lock.yaml
+test-results/
+playwright-report/
+blob-report/
+public/brand/
+public/og-image.png
+src/lib/icons.ts
+docs/superpowers/

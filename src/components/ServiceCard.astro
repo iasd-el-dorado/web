@@ -19,11 +19,9 @@ const { service, showLink = true } = Astro.props;
       : 'border-ink-900/8 bg-white text-ink-900 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-soft)]'
   ]}
 >
-  {
-    service.highlight && (
-      <AndeanBand class="absolute inset-x-0 top-0 h-2.5 w-full text-gold-400/80" />
-    )
-  }
+  {service.highlight && (
+    <AndeanBand class="absolute inset-x-0 top-0 h-2.5 w-full text-gold-400/80" />
+  )}
 
   <div class="flex items-center justify-between gap-4">
     <span
@@ -46,20 +44,19 @@ const { service, showLink = true } = Astro.props;
     </span>
   </div>
 
-  <p
-    class="mt-6 font-display text-[2.7rem] leading-none font-medium tracking-[-0.04em]"
-  >
-    {service.time}<span
+  <p class="mt-6 font-display text-[2.7rem] leading-none font-medium tracking-[-0.04em]">
+    {service.time}
+    <span
       class:list={[
         'ml-2 align-middle font-sans text-xs font-medium tracking-[0.04em]',
         service.highlight ? 'text-cream-100/65' : 'text-ink-500'
-      ]}>– {service.end}</span
+      ]}
     >
+      – {service.end}
+    </span>
   </p>
 
-  <h3
-    class="mt-3 font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em]"
-  >
+  <h3 class="mt-3 font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em]">
     {service.name}
   </h3>
   <p
@@ -71,21 +68,19 @@ const { service, showLink = true } = Astro.props;
     {service.description}
   </p>
 
-  {
-    showLink && (
-      <div class="mt-auto pt-6">
-        <a
-          href="/visitanos#horarios"
-          class:list={[
-            'link-arrow text-sm',
-            service.highlight &&
-              'text-gold-300 decoration-gold-500 hover:text-gold-200 hover:decoration-gold-300'
-          ]}
-        >
-          Horarios y cómo llegar
-          <Icon name="arrow-up-right" size={15} />
-        </a>
-      </div>
-    )
-  }
+  {showLink && (
+    <div class="mt-auto pt-6">
+      <a
+        href="/visitanos#horarios"
+        class:list={[
+          'link-arrow text-sm',
+          service.highlight &&
+            'text-gold-300 decoration-gold-500 hover:text-gold-200 hover:decoration-gold-300'
+        ]}
+      >
+        Horarios y cómo llegar
+        <Icon name="arrow-up-right" size={15} />
+      </a>
+    </div>
+  )}
 </article>

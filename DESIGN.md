@@ -27,12 +27,12 @@ clases de componente documentadas abajo.
 
 Los archivos oficiales viven en `public/brand/` y provienen del CDN oficial de la IASD:
 
-| Archivo | Uso |
-| --- | --- |
-| `adventist-es--denim.svg` | Logotipo oficial completo en español, azul denim, sobre fondos claros (cabecera, 404, tarjeta OG). |
-| `adventist-es--white.svg` | Logotipo oficial completo en blanco, sobre fondos oscuros (pie de página). |
-| `adventist-symbol--denim.svg` | Símbolo oficial en denim (favicon, marca de agua, columna dorada). |
-| `adventist-symbol--white.svg` | Símbolo oficial en blanco sobre denim (CtaBand, confirmaciones, panel OG). |
+| Archivo                       | Uso                                                                                                |
+| ----------------------------- | -------------------------------------------------------------------------------------------------- |
+| `adventist-es--denim.svg`     | Logotipo oficial completo en español, azul denim, sobre fondos claros (cabecera, 404, tarjeta OG). |
+| `adventist-es--white.svg`     | Logotipo oficial completo en blanco, sobre fondos oscuros (pie de página).                         |
+| `adventist-symbol--denim.svg` | Símbolo oficial en denim (favicon, marca de agua, columna dorada).                                 |
+| `adventist-symbol--white.svg` | Símbolo oficial en blanco sobre denim (CtaBand, confirmaciones, panel OG).                         |
 
 También están los PNG derivados del símbolo denim: `favicon-32.png`,
 `apple-touch-icon.png` e `icon-512.png`, además de `favicon.svg` (copia del símbolo
@@ -71,19 +71,19 @@ No debe tapar texto ni rostros; su ancho es proporcional a la fotografía.
 Tokens definidos en `src/styles/globals.css` (`@theme`). Los nombres son también las
 clases de Tailwind (`bg-denim-600`, `text-gold-700`, etc.).
 
-| Rol | Token principal | Hex | Dónde se usa |
-| --- | --- | --- | --- |
-| **Denim oficial IASD** | `denim-600` | `#2F557F` | Botón primario, enlaces, iconos, acentos de titulares. |
-| Denim profundo | `denim-900` / `denim-950` | `#172B3F` / `#0E1C2B` | Tarjetas oscuras, CtaBand, pie de página. |
-| Denim claro | `denim-50` / `denim-100` / `denim-200` | `#F1F5F9` / `#E1EAF2` / `#C6D8E7` | Fondos suaves, bordes, estados hover. |
-| **Papel marfil** | `cream-50` / `cream-100` | `#FEFCF7` / `#FAF5EA` | Fondos base y alternos de sección. |
-| Papel más cálido | `cream-200` / `cream-300` | `#F3EAD9` / `#E8DAC1` | Detalles, bordes decorativos. |
-| **Dorado cálido** | `gold-400` | `#E4AE54` | Botón dorado, subrayados, columna del símbolo, adornos. |
-| Dorado texto | `gold-700` / `gold-800` | `#8E5A1C` / `#704718` | Etiquetas «eyebrow» y textos dorados sobre fondo claro (contraste AA). |
-| Dorado claro | `gold-100` / `gold-200` / `gold-300` | `#FBF1DC` / `#F6DFB4` / `#EFC981` | Fondos de avisos, texto dorado sobre denim. |
-| **Arcilla andina** | `clay-600` / `clay-700` | `#A04A2E` / `#823B26` | Errores de formulario, acento editorial puntual. |
-| **Verde salvia** | `sage-500` / `sage-600` | `#587966` / `#456353` | Acento del programa de acción social y grupos pequeños. |
-| **Tinta** | `ink-900` / `ink-700` / `ink-600` | `#16222E` / `#36495C` / `#4C6074` | Texto principal, secundario y párrafos. |
+| Rol                    | Token principal                        | Hex                               | Dónde se usa                                                           |
+| ---------------------- | -------------------------------------- | --------------------------------- | ---------------------------------------------------------------------- |
+| **Denim oficial IASD** | `denim-600`                            | `#2F557F`                         | Botón primario, enlaces, iconos, acentos de titulares.                 |
+| Denim profundo         | `denim-900` / `denim-950`              | `#172B3F` / `#0E1C2B`             | Tarjetas oscuras, CtaBand, pie de página.                              |
+| Denim claro            | `denim-50` / `denim-100` / `denim-200` | `#F1F5F9` / `#E1EAF2` / `#C6D8E7` | Fondos suaves, bordes, estados hover.                                  |
+| **Papel marfil**       | `cream-50` / `cream-100`               | `#FEFCF7` / `#FAF5EA`             | Fondos base y alternos de sección.                                     |
+| Papel más cálido       | `cream-200` / `cream-300`              | `#F3EAD9` / `#E8DAC1`             | Detalles, bordes decorativos.                                          |
+| **Dorado cálido**      | `gold-400`                             | `#E4AE54`                         | Botón dorado, subrayados, columna del símbolo, adornos.                |
+| Dorado texto           | `gold-700` / `gold-800`                | `#8E5A1C` / `#704718`             | Etiquetas «eyebrow» y textos dorados sobre fondo claro (contraste AA). |
+| Dorado claro           | `gold-100` / `gold-200` / `gold-300`   | `#FBF1DC` / `#F6DFB4` / `#EFC981` | Fondos de avisos, texto dorado sobre denim.                            |
+| **Arcilla andina**     | `clay-600` / `clay-700`                | `#A04A2E` / `#823B26`             | Errores de formulario, acento editorial puntual.                       |
+| **Verde salvia**       | `sage-500` / `sage-600`                | `#587966` / `#456353`             | Acento del programa de acción social y grupos pequeños.                |
+| **Tinta**              | `ink-900` / `ink-700` / `ink-600`      | `#16222E` / `#36495C` / `#4C6074` | Texto principal, secundario y párrafos.                                |
 
 Reglas de color:
 
@@ -112,15 +112,15 @@ Fuentes variables locales con `@fontsource-variable` (sin peticiones externas):
 
 ### Jerarquía
 
-| Nivel | Clase / tamaño | Notas |
-| --- | --- | --- |
-| Héroe | `h1.display` + `text-[clamp(2.85rem,6vw,5.35rem)]` | Dos o tres líneas; una parte en cursiva denim (`<em>`). |
-| Título de página | `PageHero` → `h1` `clamp(2.7rem,6.2vw,5.4rem)` | Con una palabra o frase en cursiva (`accent`). |
-| Título de sección | `h2.display` `clamp(2.3rem,4.6vw,3.9rem)` | Acompañado de `eyebrow` y párrafo de entrada. |
-| Título de tarjeta | `h3` Fraunces `1.4–1.9rem`, peso 500 | Tracking ligeramente negativo. |
-| Etiqueta («eyebrow») | `.eyebrow` | Mayúsculas, `0.72rem`, tracking `0.22em`, línea horizontal corta delante. Color `gold-700` en claro, `gold-300` en oscuro. |
-| Cuerpo | `text-base` / `text-lg` | `leading-relaxed`, color `ink-600` o `ink-700`. |
-| Texto legal | `.prose-legal` | Párrafos y listas `1.02rem`, títulos `h2` Fraunces. |
+| Nivel                | Clase / tamaño                                     | Notas                                                                                                                      |
+| -------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Héroe                | `h1.display` + `text-[clamp(2.85rem,6vw,5.35rem)]` | Dos o tres líneas; una parte en cursiva denim (`<em>`).                                                                    |
+| Título de página     | `PageHero` → `h1` `clamp(2.7rem,6.2vw,5.4rem)`     | Con una palabra o frase en cursiva (`accent`).                                                                             |
+| Título de sección    | `h2.display` `clamp(2.3rem,4.6vw,3.9rem)`          | Acompañado de `eyebrow` y párrafo de entrada.                                                                              |
+| Título de tarjeta    | `h3` Fraunces `1.4–1.9rem`, peso 500               | Tracking ligeramente negativo.                                                                                             |
+| Etiqueta («eyebrow») | `.eyebrow`                                         | Mayúsculas, `0.72rem`, tracking `0.22em`, línea horizontal corta delante. Color `gold-700` en claro, `gold-300` en oscuro. |
+| Cuerpo               | `text-base` / `text-lg`                            | `leading-relaxed`, color `ink-600` o `ink-700`.                                                                            |
+| Texto legal          | `.prose-legal`                                     | Párrafos y listas `1.02rem`, títulos `h2` Fraunces.                                                                        |
 
 Detalles:
 
@@ -209,15 +209,15 @@ Los componentes reutilizables viven en `src/components/`. Los más importantes:
 
 ### Botones y enlaces
 
-| Clase | Apariencia | Uso |
-| --- | --- | --- |
-| `.btn.btn-primary` | Denim `denim-600`, texto marfil | Acción principal de formularios y secciones. |
-| `.btn.btn-gold` | Dorado `gold-400`, texto tinta | CTA de cabecera, CtaBand, confirmaciones. |
-| `.btn.btn-outline` | Borde denim translúcido | Acción secundaria sobre claro. |
-| `.btn.btn-light` | Marfil sobre denim | Acción dentro de bloques oscuros (p. ej. «Volver al inicio»). |
-| `.btn.btn-ghost-light` | Borde marfil translúcido | Acción secundaria sobre denim. |
-| `.btn-sm` | Altura mínima 40 px, padding menor | Cabeceras, tarjetas, bloques densos. |
-| `.link-arrow` | Enlace denim con subrayado dorado de 2 px y flecha `arrow-up-right`/`arrow-right` | Enlaces «Ver más», tarjetas y bloques informativos. |
+| Clase                  | Apariencia                                                                        | Uso                                                           |
+| ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `.btn.btn-primary`     | Denim `denim-600`, texto marfil                                                   | Acción principal de formularios y secciones.                  |
+| `.btn.btn-gold`        | Dorado `gold-400`, texto tinta                                                    | CTA de cabecera, CtaBand, confirmaciones.                     |
+| `.btn.btn-outline`     | Borde denim translúcido                                                           | Acción secundaria sobre claro.                                |
+| `.btn.btn-light`       | Marfil sobre denim                                                                | Acción dentro de bloques oscuros (p. ej. «Volver al inicio»). |
+| `.btn.btn-ghost-light` | Borde marfil translúcido                                                          | Acción secundaria sobre denim.                                |
+| `.btn-sm`              | Altura mínima 40 px, padding menor                                                | Cabeceras, tarjetas, bloques densos.                          |
+| `.link-arrow`          | Enlace denim con subrayado dorado de 2 px y flecha `arrow-up-right`/`arrow-right` | Enlaces «Ver más», tarjetas y bloques informativos.           |
 
 Los botones tienen altura mínima de 48 px (`min-h-12`), forma de píldora, icono con
 micro-desplazamiento en hover (`icon-arrow` se mueve 3 px a la derecha; en

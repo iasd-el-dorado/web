@@ -175,7 +175,8 @@ export const site = {
         id: 'diezmo',
         name: 'Diezmo',
         icon: 'church' as const,
-        summary: 'Sostiene la misión de la iglesia y el acompañamiento pastoral.',
+        summary:
+          'Sostiene la misión de la iglesia y el acompañamiento pastoral.',
         detail:
           'Tu diezmo ayuda a que la predicación del evangelio y el cuidado de las congregaciones lleguen más lejos, en Quito y en el mundo.'
       },
@@ -183,7 +184,8 @@ export const site = {
         id: 'ofrenda-local',
         name: 'Ofrenda local',
         icon: 'home' as const,
-        summary: 'Fortalece los ministerios y las necesidades de nuestra iglesia.',
+        summary:
+          'Fortalece los ministerios y las necesidades de nuestra iglesia.',
         detail:
           'Se destina a los proyectos y actividades de la iglesia local: programas para niños, jóvenes y familias, materiales y apoyo a quienes lo necesitan.'
       },

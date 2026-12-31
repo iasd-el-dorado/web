@@ -12,7 +12,9 @@ const pages = [
 
 test.describe('Accesibilidad (axe-core)', () => {
   for (const item of pages) {
-    test(`${item.name}: sin violaciones críticas o serias`, async ({ page }) => {
+    test(`${item.name}: sin violaciones críticas o serias`, async ({
+      page
+    }) => {
       await page.goto(item.path, { waitUntil: 'networkidle' });
 
       const results = await new AxeBuilder({ page })
@@ -37,7 +39,9 @@ test.describe('Accesibilidad (axe-core)', () => {
     });
   }
 
-  test('el enlace de salto al contenido es el primer foco', async ({ page }) => {
+  test('el enlace de salto al contenido es el primer foco', async ({
+    page
+  }) => {
     await page.goto('/');
     await page.keyboard.press('Tab');
 

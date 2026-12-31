@@ -74,14 +74,19 @@ test.describe('Páginas y estructura', () => {
       /noindex/
     );
     for (const href of ['/', '/programas', '/visitanos', '/contacto']) {
-      await expect(page.locator(`main a[href="${href}"]`).first()).toBeVisible();
+      await expect(
+        page.locator(`main a[href="${href}"]`).first()
+      ).toBeVisible();
     }
   });
 
   test('ninguna página principal tiene desbordamiento horizontal', async ({
     page
   }) => {
-    for (const route of [...routes.map((item) => item.path), '/ruta-que-no-existe']) {
+    for (const route of [
+      ...routes.map((item) => item.path),
+      '/ruta-que-no-existe'
+    ]) {
       await page.goto(route, { waitUntil: 'networkidle' });
       const metrics = await page.evaluate(() => ({
         doc: document.documentElement.scrollWidth,
@@ -208,9 +213,9 @@ test.describe('Marca oficial, créditos y SEO', () => {
     await expect(
       channels.locator('a[href="mailto:iglesiaeldoradouio@gmail.com"]')
     ).toHaveCount(1);
-    await expect(
-      channels.locator('a[href="tel:+593984926693"]')
-    ).toHaveText(/\+593 98 492 6693/);
+    await expect(channels.locator('a[href="tel:+593984926693"]')).toHaveText(
+      /\+593 98 492 6693/
+    );
     const facebook = channels.locator(
       'a[href="https://www.facebook.com/profile.php?id=100090153173992"]'
     );
@@ -344,12 +349,10 @@ test.describe('Navegación y filtros', () => {
     await expect(description).toContainText(
       'Formación y aventura para niños, adolescentes y sus hogares.'
     );
-    await expect(
-      page.locator('[data-program]:visible').first()
-    ).toContainText('Club de Aventureros');
-    await expect(
-      page.locator('#escuela-sabatica')
-    ).toBeHidden();
+    await expect(page.locator('[data-program]:visible').first()).toContainText(
+      'Club de Aventureros'
+    );
+    await expect(page.locator('#escuela-sabatica')).toBeHidden();
 
     const servicio = page.locator('[data-filter="servicio"]');
     await servicio.focus();

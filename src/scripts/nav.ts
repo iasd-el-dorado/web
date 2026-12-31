@@ -1,6 +1,7 @@
 /** Menú móvil accesible: aria-expanded, Escape, clic fuera y bloqueo de scroll. */
 export function initNav(): void {
-  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const toggle =
+    document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
 
   if (!toggle || !menu) return;

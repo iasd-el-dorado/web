@@ -1,6 +1,7 @@
 import type { IconName } from '../lib/icons';
 
-export type ProgramCategory = 'adoracion' | 'comunidad' | 'familias' | 'servicio';
+export type ProgramCategory =
+  'adoracion' | 'comunidad' | 'familias' | 'servicio';
 
 export interface Program {
   slug: string;

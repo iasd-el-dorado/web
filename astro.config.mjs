@@ -11,8 +11,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes('/gracias') && !page.includes('/og-card')
+      filter: (page) => !page.includes('/gracias') && !page.includes('/og-card')
     })
   ],
   vite: {

@@ -58,11 +58,12 @@ const programsJsonLd = {
   />
 
   <!-- EXPLORADOR DE PROGRAMAS -->
-  <section class="section bg-cream-50 pt-14 md:pt-20" aria-labelledby="titulo-programas">
+  <section
+    class="section bg-cream-50 pt-14 md:pt-20"
+    aria-labelledby="titulo-programas"
+  >
     <div class="shell" data-programs-root>
-      <div
-        class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
-      >
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-2xl">
           <p class="eyebrow text-gold-700">Explora por área</p>
           <h2
@@ -87,24 +88,22 @@ const programsJsonLd = {
         aria-label="Filtrar programas por área"
         class="mt-8 flex flex-wrap gap-2.5"
       >
-        {
-          programCategories.map((category) => (
-            <button
-              type="button"
-              data-filter={category.id}
-              data-filter-label={category.label}
-              data-filter-description={category.description}
-              aria-pressed={category.id === 'todos' ? 'true' : 'false'}
-              class="inline-flex items-center gap-2 rounded-full border border-ink-900/12 bg-white px-4 py-2.5 text-sm font-semibold text-ink-700 transition duration-300 hover:border-denim-400 hover:text-denim-800 aria-pressed:border-denim-600 aria-pressed:bg-denim-600 aria-pressed:text-cream-50 aria-pressed:shadow-[0_12px_26px_-16px_rgb(47_85_127/0.9)]"
-            >
-              <Icon name={filterIcons[category.id]} size={16} />
-              {category.label}
-              <span class="rounded-full bg-ink-900/10 px-2 py-0.5 text-xs font-semibold text-current">
-                {programsByCategory(category.id).length}
-              </span>
-            </button>
-          ))
-        }
+        {programCategories.map((category) => (
+          <button
+            type="button"
+            data-filter={category.id}
+            data-filter-label={category.label}
+            data-filter-description={category.description}
+            aria-pressed={category.id === 'todos' ? 'true' : 'false'}
+            class="inline-flex items-center gap-2 rounded-full border border-ink-900/12 bg-white px-4 py-2.5 text-sm font-semibold text-ink-700 transition duration-300 hover:border-denim-400 hover:text-denim-800 aria-pressed:border-denim-600 aria-pressed:bg-denim-600 aria-pressed:text-cream-50 aria-pressed:shadow-[0_12px_26px_-16px_rgb(47_85_127/0.9)]"
+          >
+            <Icon name={filterIcons[category.id]} size={16} />
+            {category.label}
+            <span class="rounded-full bg-ink-900/10 px-2 py-0.5 text-xs font-semibold text-current">
+              {programsByCategory(category.id).length}
+            </span>
+          </button>
+        ))}
       </div>
 
       <p
@@ -115,21 +114,17 @@ const programsJsonLd = {
       </p>
 
       <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {programsByCategory('todos').map((program) => <ProgramCard program={program} />)}
+        {programsByCategory('todos').map((program) => (
+          <ProgramCard program={program} />
+        ))}
 
-        <article
-          class="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)]"
-        >
+        <article class="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)]">
           <div>
-            <span
-              class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-400 text-ink-900"
-            >
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-400 text-ink-900">
               <Icon name="message-circle" size={23} />
             </span>
             <p class="eyebrow mt-6 text-gold-300">¿No sabes dónde empezar?</p>
-            <h3
-              class="mt-4 font-display text-[1.8rem] leading-[1.08] font-medium tracking-[-0.025em] text-cream-50"
-            >
+            <h3 class="mt-4 font-display text-[1.8rem] leading-[1.08] font-medium tracking-[-0.025em] text-cream-50">
               Te ayudamos a encontrar tu lugar.
             </h3>
             <p class="mt-3 text-[0.95rem] leading-relaxed text-cream-100/80">
@@ -148,19 +143,13 @@ const programsJsonLd = {
           </div>
         </article>
 
-        <article
-          class="flex h-full flex-col justify-between rounded-[1.75rem] border border-dashed border-denim-600/30 bg-cream-100/70 p-7"
-        >
+        <article class="flex h-full flex-col justify-between rounded-[1.75rem] border border-dashed border-denim-600/30 bg-cream-100/70 p-7">
           <div>
-            <span
-              class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)]"
-            >
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)]">
               <Icon name="hand-heart" size={23} />
             </span>
             <p class="eyebrow mt-6 text-gold-700">Sirve con tus dones</p>
-            <h3
-              class="mt-4 font-display text-[1.8rem] leading-[1.08] font-medium tracking-[-0.025em] text-denim-900"
-            >
+            <h3 class="mt-4 font-display text-[1.8rem] leading-[1.08] font-medium tracking-[-0.025em] text-denim-900">
               ¿Quieres proponer una idea o ser voluntario?
             </h3>
             <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-600">
@@ -169,10 +158,7 @@ const programsJsonLd = {
             </p>
           </div>
           <div class="pt-6">
-            <a
-              href="/contacto?motivo=programas"
-              class="link-arrow text-sm"
-            >
+            <a href="/contacto?motivo=programas" class="link-arrow text-sm">
               Quiero servir
               <Icon name="arrow-up-right" size={15} />
             </a>
@@ -189,15 +175,9 @@ const programsJsonLd = {
         escríbenos para orientarte.
       </p>
 
-      <div
-        class="mt-10 flex flex-col gap-4 rounded-2xl border border-ink-900/8 bg-cream-100 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-      >
+      <div class="mt-10 flex flex-col gap-4 rounded-2xl border border-ink-900/8 bg-cream-100 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <p class="flex items-start gap-3 text-sm leading-relaxed text-ink-600">
-          <Icon
-            name="info"
-            size={18}
-            class="mt-0.5 shrink-0 text-gold-700"
-          />
+          <Icon name="info" size={18} class="mt-0.5 shrink-0 text-gold-700" />
           <span>
             Los horarios pueden ajustarse en fechas especiales o feriados. Si
             planeas tu primera visita, confirma con nosotros y te esperamos.
@@ -216,9 +196,7 @@ const programsJsonLd = {
     <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-5">
         <p class="eyebrow text-gold-700">El ritmo de la semana</p>
-        <h2
-          class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900"
-        >
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
           De sábado a <em class="text-denim-600">miércoles</em>.
         </h2>
         <p class="mt-5 text-lg leading-relaxed text-ink-600">
@@ -232,12 +210,8 @@ const programsJsonLd = {
           avisamos.
         </p>
 
-        <div
-          class="mt-8 rounded-[1.75rem] border border-gold-200 bg-white p-6 shadow-[var(--shadow-card)]"
-        >
-          <p
-            class="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-gold-700 uppercase"
-          >
+        <div class="mt-8 rounded-[1.75rem] border border-gold-200 bg-white p-6 shadow-[var(--shadow-card)]">
+          <p class="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-gold-700 uppercase">
             <Icon name="calendar-days" size={16} />
             Actividades especiales
           </p>
@@ -246,10 +220,7 @@ const programsJsonLd = {
             solidarias y jornadas de servicio. Déjanos tu contacto y te
             compartimos la próxima.
           </p>
-          <a
-            href="/contacto?motivo=programas"
-            class="link-arrow mt-4 text-sm"
-          >
+          <a href="/contacto?motivo=programas" class="link-arrow mt-4 text-sm">
             Quiero recibir información
             <Icon name="arrow-up-right" size={15} />
           </a>
@@ -257,38 +228,36 @@ const programsJsonLd = {
       </div>
 
       <div class="space-y-5 lg:col-span-7">
-        {
-          rhythmByDay.map((group) => (
-            <div class="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
-              <div class="flex items-center justify-between gap-4 border-b border-ink-900/8 pb-4">
-                <h3 class="font-display text-[1.9rem] leading-none font-medium tracking-[-0.025em] text-denim-900">
-                  {group.day}
-                </h3>
-                <span class="text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase">
-                  {group.items.length}{' '}
-                  {group.items.length === 1 ? 'encuentro' : 'encuentros'}
-                </span>
-              </div>
-              <ol class="divide-y divide-ink-900/8">
-                {group.items.map((item) => (
-                  <li class="flex items-start gap-4 py-4 last:pb-0">
-                    <span class="w-[4.2rem] shrink-0 font-display text-[1.4rem] leading-tight font-medium tracking-[-0.02em] text-denim-700">
-                      {item.time}
-                    </span>
-                    <span>
-                      <span class="block font-semibold text-ink-900">
-                        {item.title}
-                      </span>
-                      <span class="mt-0.5 block text-sm leading-relaxed text-ink-600">
-                        {item.detail}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
+        {rhythmByDay.map((group) => (
+          <div class="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
+            <div class="flex items-center justify-between gap-4 border-b border-ink-900/8 pb-4">
+              <h3 class="font-display text-[1.9rem] leading-none font-medium tracking-[-0.025em] text-denim-900">
+                {group.day}
+              </h3>
+              <span class="text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase">
+                {group.items.length}{' '}
+                {group.items.length === 1 ? 'encuentro' : 'encuentros'}
+              </span>
             </div>
-          ))
-        }
+            <ol class="divide-y divide-ink-900/8">
+              {group.items.map((item) => (
+                <li class="flex items-start gap-4 py-4 last:pb-0">
+                  <span class="w-[4.2rem] shrink-0 font-display text-[1.4rem] leading-tight font-medium tracking-[-0.02em] text-denim-700">
+                    {item.time}
+                  </span>
+                  <span>
+                    <span class="block font-semibold text-ink-900">
+                      {item.title}
+                    </span>
+                    <span class="mt-0.5 block text-sm leading-relaxed text-ink-600">
+                      {item.detail}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </div>
     </div>
   </section>

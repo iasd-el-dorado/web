@@ -14,16 +14,10 @@ const tiles = Array.from({ length: 48 }, (_, index) => index);
   aria-hidden="true"
   class={className}
 >
-  {
-    tiles.map((tile) => (
-      <g transform={`translate(${tile * 20} 0)`}>
-        <path
-          d="M0 8 5 3 10 8 5 13Z"
-          stroke="currentColor"
-          stroke-width="1.2"
-        />
-        <circle cx="15" cy="8" r="1.4" fill="currentColor" />
-      </g>
-    ))
-  }
+  {tiles.map((tile) => (
+    <g transform={`translate(${tile * 20} 0)`}>
+      <path d="M0 8 5 3 10 8 5 13Z" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="15" cy="8" r="1.4" fill="currentColor" />
+    </g>
+  ))}
 </svg>
