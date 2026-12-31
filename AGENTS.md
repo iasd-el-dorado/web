@@ -26,13 +26,9 @@
 - **Producción propuesta (aún NO implementada):** AWS Amplify Hosting (plan Basic),
   Route 53 y notificaciones de formularios con Amazon SES sin depender del backend de
   Amplify Basic (se pausa tras 7 días sin uso). Pendiente de aprobación de la junta.
-- **Dominio:** no registrado. La rama `feat/amplify` tiene como dominio canónico
-  provisional `https://iasdeldorado.com`; `main` usa
-  `https://iasdeldorado.netlify.app` para que la demo no apunte a un dominio sin
-  registrar. Existe otra iglesia adventista «El Dorado» en Guayaquil, por lo que se
-  recomienda `iasdeldoradoquito.com`. La decisión es de la junta (ver README →
-  «Estado actual y decisiones pendientes»).
-- **Repositorio:** `git@github.com:iferpaz7/iasd-el-dorado.git`. Ramas relevantes:
+- **Dominio:** `https://iasdeldoradoquito.com` (registrado en Route 53,
+  zona `Z07878631EYPIOCBFRFY3`, y conectado a AWS Amplify Hosting `d1nzxlktdjk23`).
+- **Repositorio:** `git@github.com:iasd-el-dorado/web.git`. Ramas relevantes:
   `main` (demo) y `feat/amplify` (dominio provisional). **No** fusiones
   `feat/amplify` en `main` hasta que el dominio definitivo esté aprobado y
   registrado.

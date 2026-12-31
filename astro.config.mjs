@@ -3,9 +3,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Cambia `site` por el dominio definitivo cuando la iglesia lo tenga.
+// Dominio canónico registrado en Route 53 y conectado a AWS Amplify Hosting.
 export default defineConfig({
-  site: 'https://iasdeldorado.netlify.app',
+  site: 'https://iasdeldoradoquito.com',
   integrations: [
     sitemap({
       filter: (page) =>
