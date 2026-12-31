@@ -73,9 +73,9 @@ Para agentes de IA, consulta también [`AGENTS.md`](./AGENTS.md).
 
 ## Inicio rápido
 
-Requisitos: **Node.js 22+** y **pnpm**. Para las pruebas y la tarjeta Open Graph se
-usa **Google Chrome** instalado en el sistema (Playwright se lanza con
-`channel: 'chrome'`, sin descargar navegadores).
+Requisitos: **Node.js ≥ 22.23.4** (lo exige Astro 7.5.3) y **pnpm**. Para las pruebas
+y la tarjeta Open Graph se usa **Google Chrome** instalado en el sistema (Playwright
+se lanza con `channel: 'chrome'`, sin descargar navegadores).
 
 ```bash
 pnpm install
