@@ -25,6 +25,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Load GA4 measurement ID (production only)
+        if: github.ref_name == 'main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          GA4_ID=$(aws ssm get-parameter \
+            --name "/iasd-el-dorado/prod/ga4-measurement-id" \
+            --region "$AWS_REGION" \
+            --query "Parameter.Value" \
+            --output text)
+          echo "PUBLIC_GA4_ID=${GA4_ID}" >> "$GITHUB_ENV"
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
@@ -49,12 +67,6 @@ jobs:
         run: |
           cd dist
           zip -r ../dist.zip .
-
-      - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ env.AWS_ROLE_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
 
       - name: Deploy branch to AWS Amplify Hosting
         shell: bash

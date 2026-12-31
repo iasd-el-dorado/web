@@ -31,6 +31,7 @@ const ogImage = new URL(image, site.url).href;
 const jsonLdText = jsonLd
   ? JSON.stringify(jsonLd).replace(/</g, '\\u003c')
   : null;
+const ga4Id = import.meta.env.PUBLIC_GA4_ID?.trim() || '';
 ---
 
 <!doctype html>
@@ -67,6 +68,25 @@ const jsonLdText = jsonLd
     <meta name="twitter:image" content={ogImage} />
 
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
+    {
+      ga4Id && (
+        <script is:inline define:vars={{ ga4Id }}>
+          (function () {
+            var host = window.location.hostname;
+            if (host !== 'iasdeldoradoquito.com' && host !== 'www.iasdeldoradoquito.com') return;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', ga4Id);
+          })();
+        </script>
+      )
+    }
   </head>
   <body class="pb-16 lg:pb-0">
     <a
