@@ -6,16 +6,68 @@ recibir contactos y facilitar las donaciones de forma transparente y segura.
 
 - **Stack:** [Astro](https://astro.build) 7 (sitio estático), Tailwind CSS 4 vía `@tailwindcss/vite`, TypeScript 6.
 - **Marca:** logotipo y símbolo oficiales de la IASD en español, sin modificar, con el azul denim oficial `#2F557F`.
-- **Formularios:** [Netlify Forms](https://docs.netlify.com/forms/setup/) (sin backend propio).
+- **Formularios (demo):** [Netlify Forms](https://docs.netlify.com/forms/setup/) (sin backend propio). En producción se propone AWS Amplify + Amazon SES.
 - **Donaciones:** registro de compromiso y coordinación directa; **el sitio no procesa pagos ni pide datos de tarjeta**.
 - **Sin rastreadores:** no hay cookies de publicidad, analítica de terceros ni peticiones a Google Fonts.
 
-> Estado: listo para revisar y desplegar. La ubicación, el teléfono, el correo y
-> Facebook ya están cargados a partir del enlace de Google Maps y de la página de
-> Facebook de la iglesia. Lo que falta por confirmar (cuentas bancarias, horarios
-> definitivos, dominio propio, etc.) se documenta en
+> **Estado:** demo funcional publicada para revisión de la junta. La producción
+> propuesta (AWS Amplify + Amazon SES) está pendiente de aprobación e implementación,
+> y el dominio definitivo está por decidir. Ver
+> [Estado actual y decisiones pendientes](#estado-actual-y-decisiones-pendientes).
+> La ubicación, el teléfono, el correo y Facebook ya están cargados a partir del
+> enlace de Google Maps y de la página de Facebook de la iglesia. Lo que falta por
+> confirmar (cuentas bancarias, horarios definitivos, etc.) se documenta en
 > [Datos confirmados y por confirmar](#datos-confirmados-y-por-confirmar). La interfaz
 > omite con elegancia lo que aún no existe y nunca muestra datos inventados.
+
+Para agentes de IA, consulta también [`AGENTS.md`](./AGENTS.md).
+
+---
+
+## Estado actual y decisiones pendientes
+
+### Demo
+
+- **URL:** <https://iasdeldorado.netlify.app> (rama `main`, desplegada en Netlify
+  para revisión de la junta; es temporal y se retirará al publicar en AWS).
+- En la demo los formularios usan **Netlify Forms** y el dominio canónico es
+  `https://iasdeldorado.netlify.app`.
+- La rama `feat/amplify` contiene el cambio provisional del dominio canónico a
+  `https://iasdeldorado.com`. **No fusionar** en `main` mientras el dominio no esté
+  aprobado y registrado.
+
+### Producción propuesta (pendiente de aprobación e implementación)
+
+- **Hosting:** AWS Amplify Hosting, plan Basic (US$0/mes dentro de sus límites).
+- **DNS y dominio:** zona hospedada en Route 53 (≈US$0,50/mes) y dominio propio
+  (≈US$12–15/año). Presupuesto sugerido con tope/alerta de US$5–10/mes.
+- **Formularios:** notificaciones con **Amazon SES** desde un endpoint SSR/Lambda.
+  **No** depender del backend de Amplify Basic (Postgres/Auth): se pausa tras 7 días
+  sin uso y no se reactiva con una petición. Conservar honeypot `bot-field`,
+  validación, consentimiento y aviso de privacidad; nunca pedir datos de tarjeta.
+- **Propiedad y accesos:** cuenta AWS, dominio y correos institucionales a nombre de
+  la iglesia (no personales); administrador técnico, responsable de respaldo y
+  responsable de facturación designados por la junta. La ruta de cuenta AWS
+  (experiencia nueva con team members vs. AWS clásico con root/IAM/Organizations)
+  está por decidir; afecta la transferibilidad y la delegación de facturación.
+- **Estado en el código:** nada de AWS está implementado todavía; el sitio sigue
+  siendo estático y usa Netlify Forms.
+
+### Dominio (pendiente de decisión)
+
+- Existe otra iglesia adventista **«El Dorado» en Guayaquil** (mismo nombre de
+  sector), por lo que `iasdeldorado.com` es ambiguo y no se ha registrado.
+- **Recomendación:** `iasdeldoradoquito.com` (con `.org` opcional redirigiendo).
+  Alternativa más corta: `iasdeldoradouio.com` (coincide con «El Dorado UIO» de
+  Facebook y del correo). Al 31 de diciembre de 2026, las variantes `.com` y `.org`
+  de ambas estaban libres según RDAP; los dominios `.ec` no se verificaron.
+- La rama `feat/amplify` usa `https://iasdeldorado.com` de forma **provisional**.
+  La decisión corresponde a la junta y a la misión; no registrar nada sin aprobación.
+- Al definir el dominio, actualizar en el mismo cambio: `site.url`
+  (`src/data/site.ts`), `site` (`astro.config.mjs`), `Sitemap`
+  (`public/robots.txt`), el dominio visible de `src/pages/og-card.astro`, regenerar
+  `public/og-image.png` (`pnpm build && pnpm generate:og`) y revisar README/AGENTS y
+  las pruebas.
 
 ---
 
@@ -56,7 +108,7 @@ pnpm preview        # sirve dist/ localmente
 │  └─ generate-og.mjs         # captura de /og-card con Chrome
 ├─ src/
 │  ├─ assets/photos/          # foto de Quito (astro:assets la optimiza)
-│  ├─ components/             # Header, Footer, tarjetas, FAQ, formularios, etc.
+│  ├─ components/             # Header, Footer, MobileActionBar, tarjetas, FAQ, formularios, etc.
 │  ├─ data/site.ts            # ⚙️ datos y textos editables de la iglesia
 │  ├─ data/programs.ts        # ⚙️ los 10 programas y sus categorías
 │  ├─ layouts/BaseLayout.astro
@@ -68,7 +120,8 @@ pnpm preview        # sirve dist/ localmente
 ├─ astro.config.mjs           # site, sitemap y Tailwind
 ├─ netlify.toml               # build, cabeceras de seguridad y caché
 ├─ DESIGN.md                  # sistema de diseño y guía de marca
-└─ docs/superpowers/          # spec y plan de trabajo
+├─ AGENTS.md                  # guía operativa para agentes de IA
+└─ docs/superpowers/          # spec y plan de trabajo (históricos)
 ```
 
 Rutas publicadas: `/`, `/programas`, `/visitanos`, `/donar`, `/contacto`,
@@ -184,10 +237,10 @@ cuanto antes.
 | 1 | **Cuentas bancarias oficiales** | `site.donations.bankAccounts` (lista de `{ fund, bank, accountType, accountNumber, holder }`) | No se publican cuentas. `/donar` explica que el equipo de tesorería coordina la entrega al recibir el compromiso. |
 | 2 | **Enlace de donación en línea** (p. ej. Adventist Giving) | `site.donations.onlineUrl` | No se muestra botón externo; se usa el formulario de compromiso. |
 | 3 | **Horarios definitivos** | `site.services` y `site.weeklyRhythm` en `site.ts`; `schedule` de cada programa en `programs.ts`; `site.announcement` | Se muestran los horarios base acordados para la propuesta (ver abajo). Están marcados en la interfaz como sujetos a confirmación. |
-| 4 | **Dominio definitivo** | `site.url` en `src/data/site.ts` y `site` en `astro.config.mjs` | Se usa `https://iasdeldorado.netlify.app`. Actualiza ambos y vuelve a compilar. |
-| 5 | **Fecha de la política de privacidad** | `updatedAt` en `src/pages/privacidad.astro` | Dice «diciembre de 2026». |
-| 6 | **Nombre de la iglesia / razón legal** | `site.legalName`, `site.name` | «Iglesia Adventista del Séptimo Día El Dorado» / «IASD El Dorado». |
-| 7 | **Otras redes sociales** (opcional) | `site.contact.instagram` y `site.contact.youtube` | No se muestran enlaces a redes que no existan. Facebook ya está activo. |
+| 4 | **Fecha de la política de privacidad** | `updatedAt` en `src/pages/privacidad.astro` | Dice «diciembre de 2026». |
+| 5 | **Nombre de la iglesia / razón legal** | `site.legalName`, `site.name` | «Iglesia Adventista del Séptimo Día El Dorado» / «IASD El Dorado». |
+| 6 | **Otras redes sociales** (opcional) | `site.contact.instagram` y `site.contact.youtube` | No se muestran enlaces a redes que no existan. Facebook ya está activo. |
+| 7 | **Dominio definitivo** | `site.url`, `astro.config.mjs`, `public/robots.txt` y `src/pages/og-card.astro` (ver [Dominio](#dominio-pendiente-de-decisión)) | `main` usa `https://iasdeldorado.netlify.app` (demo); `feat/amplify` usa `https://iasdeldorado.com` de forma provisional. |
 
 ### Horarios base actuales (a confirmar por la iglesia)
 
@@ -212,7 +265,7 @@ oculto `form-name` y un honeypot `bot-field`:
 | `form-name` | Dónde aparece | Campos principales |
 | --- | --- | --- |
 | `contacto` | Inicio (`#contacto`) y `/contacto` | nombre, email, teléfono/WhatsApp (opcional), motivo, mensaje, consentimiento, `programa` (oculto para precargar desde programas). |
-| `plan-visita` | `/visitanos#planifica` | nombre, email, teléfono (opcional), fecha preferida (opcional, mínimo hoy), acompañantes, primera visita, necesidades (casillas), notas, consentimiento. |
+| `plan-visita` | `/visitanos#planifica` | nombre, email, teléfono (opcional), fecha preferida (opcional; selector con «Aún no lo sé» y los próximos 8 sábados), acompañantes, primera visita, necesidades (casillas), notas, consentimiento. |
 | `compromiso-donacion` | `/donar#compromiso` | nombre, email, teléfono (opcional), fondo, frecuencia, monto aproximado (opcional), método preferido, nota, consentimiento. |
 
 **Importante:** ningún formulario pide ni almacena datos de tarjeta, contraseñas ni
@@ -267,6 +320,13 @@ claves bancarias, y no existe pasarela de pago.
   privacidad si corresponde.
 - La lógica está en `src/scripts/forms.ts`; los estilos de los campos, en
   `src/styles/globals.css` (`.field-*`).
+- **Fecha de visita:** `populateVisitDates()` en `src/scripts/forms.ts` llena el
+  selector con «Aún no lo sé» y los próximos 8 sábados (si hoy es sábado, la primera
+  opción dice «Hoy · …»). Para otra fecha, la persona lo indica en las notas. El
+  panel de éxito muestra la fecha elegida formateada en español.
+- **Casillas:** la de consentimiento mide 24 px (`h-6 w-6`); las de necesidades,
+  16 px (`h-4 w-4`). Mantén áreas táctiles cómodas (los enlaces `.link-arrow` tienen
+  mínimo 44 px en punteros táctiles).
 
 ---
 
@@ -309,6 +369,10 @@ pnpm build && pnpm generate:og
 
 ## Despliegue en Netlify
 
+> La demo actual se despliega desde `main` en <https://iasdeldorado.netlify.app>.
+> No despliegues `feat/amplify` como demo: su canonical apunta al dominio
+> provisional `iasdeldorado.com`.
+
 ### Opción A — Git (recomendada)
 
 1. Sube el proyecto a un repositorio (GitHub, GitLab o Bitbucket).
@@ -329,10 +393,18 @@ en el panel.
 
 ### Dominio propio
 
-Cuando la iglesia tenga dominio (por ejemplo `iasdeldorado.org`):
+El dominio definitivo aún no está decidido (ver
+[Dominio](#dominio-pendiente-de-decisión)):
 
-1. Agrégalo en **Domain management** de Netlify.
-2. Actualiza `site.url` en `src/data/site.ts` **y** `site` en `astro.config.mjs`.
+- `main` usa `https://iasdeldorado.netlify.app` para que la demo funcione sin dominio propio.
+- `feat/amplify` usa `https://iasdeldorado.com` de forma provisional.
+
+Cuando la junta decida y el dominio esté registrado:
+
+1. Regístralo y agrégalo en **Domain management** de Netlify (si el sitio sigue en
+   Netlify) o en Amplify Hosting cuando se migre.
+2. Actualiza `site.url` en `src/data/site.ts`, `site` en `astro.config.mjs`,
+   `public/robots.txt`, `src/pages/og-card.astro` y regenera `public/og-image.png`.
 3. Vuelve a desplegar para regenerar canonical, Open Graph, JSON-LD y sitemap.
 
 ### `netlify.toml`

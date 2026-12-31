@@ -194,6 +194,19 @@ Los componentes reutilizables viven en `src/components/`. Los más importantes:
   (`html.menu-open`), cierre con `Escape`, clic fuera y al elegir un enlace; foco al
   primer enlace al abrir y retorno al botón al cerrar con `Escape`.
 
+### Barra de acciones rápida móvil (`MobileActionBar.astro`)
+
+- Barra fija inferior visible solo por debajo de `lg` (`lg:hidden`), con fondo marfil
+  translúcido, blur, borde superior sutil, sombra y respeto por
+  `env(safe-area-inset-bottom)`.
+- Tres acciones de altura mínima 56 px (`min-h-14`): «Cómo llegar» (abre Google
+  Maps), «WhatsApp» (solo si `site.contact.whatsapp` está configurado) y «Planifica
+  tu visita» (destacada en dorado `gold-400`, enlaza a `/visitanos#planifica`).
+- `BaseLayout` reserva espacio al final del `body` (`pb-16 lg:pb-0`) para que la
+  barra no tape el pie de página ni los formularios.
+- En escritorio desaparece; las mismas acciones viven en la cabecera, el héroe y el
+  pie de página.
+
 ### Botones y enlaces
 
 | Clase | Apariencia | Uso |
@@ -209,7 +222,9 @@ Los componentes reutilizables viven en `src/components/`. Los más importantes:
 Los botones tienen altura mínima de 48 px (`min-h-12`), forma de píldora, icono con
 micro-desplazamiento en hover (`icon-arrow` se mueve 3 px a la derecha; en
 `.link-arrow`, 2 px en diagonal). Los botones deshabilitados usan `disabled` y
-`aria-busy` mientras envían.
+`aria-busy` mientras envían. En dispositivos de puntero grueso (`@media (pointer:
+coarse)`), `.link-arrow` gana una altura mínima de 44 px (`min-height: 2.75rem`) para
+ampliar el área táctil sin cambiar el diseño de escritorio.
 
 ### Tarjetas
 
@@ -245,9 +260,14 @@ Componentes: `ContactForm.astro` (Inicio y Contacto), `VisitForm.astro` (Visíta
 - Botón de envío con estados: texto normal → spinner + «Enviando…» → vuelta al estado
   normal; el formulario se marca `aria-busy`.
 - Panel de éxito oscuro (`denim-900`) con `AndeanBand`, icono en círculo dorado,
-  saludo personalizado («Gracias, María.»), detalles del envío, nota de modo
-  demostración (solo en local), botón para reiniciar y `tabindex="-1"` para recibir el
-  foco.
+  saludo personalizado («Gracias, María.»), detalles del envío (fecha de la visita
+  formateada; fondo y frecuencia en donación), nota de modo demostración (solo en
+  local), botón para reiniciar y `tabindex="-1"` para recibir el foco.
+- **Fecha de visita (`VisitForm.astro`):** selector `.field-select` con «Aún no lo
+  sé» y los próximos 8 sábados, que genera `populateVisitDates()` en
+  `src/scripts/forms.ts`; la pista indica que otra fecha se puede contar en las notas.
+- **Casillas:** la de consentimiento mide 24 px (`h-6 w-6`); las opciones de
+  necesidades, 16 px (`h-4 w-4`). Ambas usan acento denim.
 - Honeypot `bot-field` oculto (`hidden` + `aria-hidden`).
 - Enlace a la política de privacidad en la casilla de consentimiento.
 
@@ -284,7 +304,8 @@ Cuatro columnas en `lg`: identidad (logotipo blanco, «El Dorado · Quito», tex
 Mateo 11:28), «Explora», «Tu sábado con nosotros» (Escuela Sabática y culto) y
 «Hablemos» (ubicación, canales disponibles, botón «Déjanos un mensaje»).
 Línea inferior con copyright y crédito completo de la fotografía (autor y licencia
-enlazados) y aviso de logotipo y símbolo oficiales.
+enlazados) y aviso de logotipo y símbolo oficiales. Los enlaces de navegación y
+canales usan `inline-block py-2` para ampliar su área táctil.
 
 ---
 
@@ -316,7 +337,9 @@ enlazados) y aviso de logotipo y símbolo oficiales.
   `main#contenido` (`tabindex="-1"`).
 - Un solo `h1` por página; jerarquía de encabezados sin saltos.
 - Áreas táctiles de al menos 44–48 px en botones, enlaces de navegación y controles
-  de formulario; los enlaces dentro de párrafos legales son la excepción razonable.
+  de formulario; la barra móvil usa `min-h-14` (56 px) y las casillas de
+  consentimiento 24 px. Los enlaces dentro de párrafos legales son la excepción
+  razonable.
 - Iconos decorativos con `aria-hidden="true"` o `alt=""`; el símbolo oficial es
   decorativo salvo que se use como único contenido con significado.
 - Formularios: etiquetas visibles asociadas, obligatoriedad anunciada, errores
