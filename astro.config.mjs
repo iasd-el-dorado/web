@@ -3,9 +3,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Dominio canónico provisional: iasdeldorado.com (pendiente de aprobación; ver README).
+// Dominio canónico registrado en Route 53 y conectado a AWS Amplify Hosting.
 export default defineConfig({
-  site: 'https://iasdeldorado.com',
+  site: 'https://iasdeldoradoquito.com',
   integrations: [
     sitemap({
       filter: (page) =>
