@@ -19,19 +19,18 @@
   de error están en **español** (`es-EC`). El código y los nombres técnicos pueden
   estar en inglés.
 - **Formularios hoy:** tres formularios (`contacto`, `plan-visita`,
-  `compromiso-donacion`) sobre **Netlify Forms**. En desarrollo local funcionan en
-  modo demostración (`localStorage`).
-- **Demo pública:** <https://iasdeldorado.netlify.app>, desplegada en Netlify desde
-  la rama `main`. Es temporal y sirve para revisión de la junta.
-- **Producción propuesta (aún NO implementada):** AWS Amplify Hosting (plan Basic),
-  Route 53 y notificaciones de formularios con Amazon SES sin depender del backend de
-  Amplify Basic (se pausa tras 7 días sin uso). Pendiente de aprobación de la junta.
+  `compromiso-donacion`) aún conservan markup de **Netlify Forms** (pendiente
+  de migrar a API Gateway + Lambda + Amazon SES). En desarrollo local funcionan
+  en modo demostración (`localStorage`).
+- **Producción actual:** AWS Amplify Hosting (`d1nzxlktdjk23`, región `us-east-2`)
+  desplegado desde **GitHub Actions** vía OIDC al hacer push a `main`. Las
+  notificaciones de formularios con Amazon SES siguen pendientes (sin depender
+  del backend de Amplify Basic, que se pausa tras 7 días sin uso).
 - **Dominio:** `https://iasdeldoradoquito.com` (registrado en Route 53,
-  zona `Z07878631EYPIOCBFRFY3`, y conectado a AWS Amplify Hosting `d1nzxlktdjk23`).
-- **Repositorio:** `git@github.com:iasd-el-dorado/web.git`. Ramas relevantes:
-  `main` (demo) y `feat/amplify` (dominio provisional). **No** fusiones
-  `feat/amplify` en `main` hasta que el dominio definitivo esté aprobado y
-  registrado.
+  zona `Z07878631EYPIOCBFRFY3`, y conectado a AWS Amplify Hosting `d1nzxlktdjk23`
+  con certificado ACM en `us-east-1`).
+- **Repositorio:** `git@github.com:iasd-el-dorado/web.git`. La rama principal
+  de producción es `main` (el PR #1 ya fusionó `feat/amplify`).
 
 ## Comandos
 
@@ -127,9 +126,19 @@ interna (`noindex`) y solo sirve para generar la imagen social.
 - **Ningún formulario pide datos de tarjeta**, contraseñas ni claves bancarias. No
   hay pasarela de pago ni cobros en línea: el formulario de donación registra un
   **compromiso** y la iglesia coordina la entrega por sus canales oficiales.
-- **Sin rastreadores de terceros**: nada de analítica, cookies publicitarias,
-  píxeles ni Google Fonts. Las fuentes son locales vía `@fontsource-variable`. Las
-  pruebas verifican que no haya scripts externos ni campos de tarjeta.
+- **Analítica y rastreadores:** el **único** servicio de terceros permitido en el
+  sitio es **Google Analytics 4 (GA4)**, y **solo en producción** (`main` /
+  `iasdeldoradoquito.com`). El ID se lee en GitHub Actions desde AWS SSM
+  Parameter Store (`/iasd-el-dorado/prod/ga4-measurement-id`, tier `Standard`) e
+  inyecta `PUBLIC_GA4_ID` en el build. `BaseLayout.astro` aplica doble bloqueo
+  (build-time si `PUBLIC_GA4_ID` está vacío y runtime si `window.location.hostname`
+  no es `iasdeldoradoquito.com` ni `www.iasdeldoradoquito.com`). No agregar
+  cookies publicitarias, píxeles ni Google Fonts (las fuentes son locales vía
+  `@fontsource-variable`). En pruebas locales (`PUBLIC_GA4_ID` vacío), las
+  pruebas E2E siguen verificando que no haya scripts externos ni campos de
+  tarjeta. Mantén `/privacidad` alineada con la práctica de la IASD global
+  (`adventist.org`), la División Sudamericana (`adventistas.org`) y la LOPDP de
+  Ecuador.
 - No agregues secretos ni credenciales al repositorio (`.env` está ignorado; usa
   variables de entorno o el panel del proveedor).
 - Mantén el honeypot `bot-field`, el consentimiento con enlace a `/privacidad`, la
@@ -177,18 +186,21 @@ interna (`noindex`) y solo sirve para generar la imagen social.
   `public/og-image.png` a mano; usa los scripts.
 - `netlify.toml` define cabeceras de seguridad, caché y `NODE_VERSION = "22"`.
 
-### Migración a AWS Amplify (propuesta)
+### Despliegue en AWS Amplify (estado actual)
 
-- **Aún no está implementada.** No agregues código, dependencias ni documentación que
-  afirme que Amplify, SES o Route 53 ya están en producción.
-- Cuando la junta apruebe y se implemente: los formularios deben notificar por
-  **Amazon SES** sin depender del backend de Amplify Basic (Postgres/Auth se pausa
-  tras 7 días sin uso y no despierta con una petición). Conserva honeypot,
-  validación, consentimiento, accesibilidad, privacidad y la ausencia total de datos
-  de tarjeta. Actualiza pruebas (los formularios ya no usarán Netlify Forms), la
+- El hosting estático (`output: "static"`) ya está en producción en **AWS Amplify
+  Hosting** (`d1nzxlktdjk23`, `us-east-2`) con dominio `iasdeldoradoquito.com`
+  y despliegue por rama vía **GitHub Actions + OIDC** (`.github/workflows/deploy-amplify.yml`).
+  La infraestructura se gestiona con Terraform en `iasd-el-dorado/devops`.
+- **Pendiente de migrar:** los formularios aún conservan markup de Netlify Forms.
+  Cuando la junta apruebe la migración de formularios: notificar por **Amazon
+  SES** (API Gateway + Lambda en `us-east-2`) sin depender del backend de
+  Amplify Basic (Postgres/Auth se pausa tras 7 días sin uso y no despierta con
+  una petición). Conserva honeypot, validación, consentimiento, accesibilidad,
+  privacidad y la ausencia total de datos de tarjeta. Actualiza pruebas, la
   política de privacidad, README y AGENTS.
-- No registres el dominio ni crees cuentas/servicios de pago sin aprobación explícita
-  de la iglesia.
+- No registres nuevos dominios ni crees servicios de pago sin aprobación
+  explícita de la iglesia.
 
 ## Verificación antes de terminar
 

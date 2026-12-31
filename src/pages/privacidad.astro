@@ -6,7 +6,8 @@ import { site } from '../data/site';
 
 const summary = [
   'Solo usamos tus datos para responder, coordinar tu visita o acompañar tu aporte.',
-  'No vendemos ni compartimos tu información con fines publicitarios.',
+  'No vendemos, alquilamos ni compartimos tu información con fines publicitarios.',
+  'En producción usamos Google Analytics 4 solo para estadísticas agregadas.',
   'Este sitio no procesa pagos ni solicita datos de tarjeta.',
   'Puedes pedirnos acceder, corregir o eliminar tu información.'
 ];
@@ -16,7 +17,7 @@ const updatedAt = 'diciembre de 2026';
 
 <BaseLayout
   title="Política de privacidad"
-  description="Política de privacidad de la IASD El Dorado, Quito: qué datos recopilan los formularios, para qué los usamos, cuánto tiempo los conservamos y cómo ejercer tus derechos."
+  description="Política de privacidad de la IASD El Dorado, Quito: qué datos recopilan los formularios, uso de Google Analytics 4 en producción, conservación y tus derechos."
 >
   <PageHero
     eyebrow="Información legal"
@@ -73,10 +74,13 @@ const updatedAt = 'diciembre de 2026';
           datos de tarjeta en ningún otro lugar del sitio.
         </p>
         <p>
-          El sitio se aloja en Netlify, que actúa como proveedor de
-          alojamiento y de formularios. Netlify puede registrar datos técnicos
-          —como la dirección IP, el tipo de navegador y la fecha del envío—
-          para operar el servicio y filtrar envíos automatizados.
+          El sitio se aloja en <strong>Amazon Web Services (AWS Amplify Hosting)</strong>,
+          cuya infraestructura de entrega puede registrar datos técnicos
+          operativos —como la dirección IP, el tipo de navegador y la fecha de
+          la solicitud— para operar, proteger y entregar el sitio de forma
+          segura. Los formularios del sitio utilizan actualmente la
+          configuración de Netlify Forms mientras se completa la migración a
+          canales institucionales propios.
         </p>
 
         <h2 id="finalidad">3. Para qué usamos tus datos</h2>
@@ -134,8 +138,16 @@ const updatedAt = 'diciembre de 2026';
           No vendemos, alquilamos ni cedemos tus datos personales a terceros
           con fines comerciales. Solo tienen acceso las personas de la iglesia
           responsables de atender tu solicitud —recepción, líderes de
-          ministerios o tesorería, según corresponda— y Netlify como proveedor
-          técnico del sitio y de los formularios.
+          ministerios o tesorería, según corresponda— y los proveedores
+          técnicos estrictamente necesarios para operar el sitio (AWS como
+          proveedor de alojamiento y red de entrega, y el servicio de
+          procesamiento de formularios vigente).
+        </p>
+        <p>
+          Para fines estadísticos agregados en producción, los datos técnicos
+          de navegación procesados por Google Analytics 4 pueden ser tratados
+          por Google en servidores ubicados fuera de Ecuador, conforme a lo
+          descrito en la sección <a href="#cookies">10. Cookies y analítica</a>.
         </p>
 
         <h2 id="seguridad">8. Seguridad</h2>
@@ -156,11 +168,88 @@ const updatedAt = 'diciembre de 2026';
           atenderla en un plazo razonable.
         </p>
 
-        <h2 id="cookies">10. Cookies y seguimiento</h2>
+        <h2 id="cookies">10. Cookies, analítica y seguimiento</h2>
         <p>
-          Este sitio no utiliza cookies de publicidad ni herramientas de
-          analítica o seguimiento de terceros. Tampoco creamos perfiles sobre
-          ti ni rastreamos tu navegación en otros sitios.
+          Este sitio no utiliza cookies publicitarias, píxeles de redes
+          sociales ni herramientas de retargeting, y tampoco vende datos ni
+          crea perfiles comerciales sobre tu navegación en otros sitios.
+        </p>
+        <p>
+          En línea con las prácticas de privacidad de los portales oficiales de
+          la Iglesia Adventista del Séptimo Día —tanto a nivel global (
+          <a
+            href="https://www.adventist.org/privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            adventist.org
+          </a>
+          ) como en la División Sudamericana (
+          <a
+            href="https://www.adventistas.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            adventistas.org
+          </a>
+          )— y procurando transparencia conforme a la Ley Orgánica de
+          Protección de Datos Personales (LOPDP) de Ecuador, te informamos que
+          <strong>únicamente en el dominio oficial de producción</strong> (
+          <code>iasdeldoradoquito.com</code> y{' '}
+          <code>www.iasdeldoradoquito.com</code>) utilizamos{' '}
+          <strong>Google Analytics 4 (GA4)</strong>, un servicio de análisis
+          web provisto por Google LLC.
+        </p>
+        <ul>
+          <li>
+            <strong>Finalidad:</strong> recopilar estadísticas agregadas sobre
+            el uso del sitio (páginas más visitadas, origen general del
+            tráfico, tipo de dispositivo y tendencias de acceso) para mejorar
+            nuestros contenidos y facilitar el encuentro de información útil.
+          </li>
+          <li>
+            <strong>Cookies utilizadas:</strong> cookies de analítica de
+            Google Analytics (como <code>_ga</code> y <code>_ga_*</code>) para
+            distinguir sesiones y visitas sin identificar directamente tu
+            nombre o datos de contacto. No activamos GA4 en entornos locales ni
+            en vistas previas de desarrollo.
+          </li>
+          <li>
+            <strong>Transferencia internacional y políticas de terceros:</strong>{' '}
+            los datos técnicos generados por GA4 pueden procesarse en
+            servidores de Google ubicados fuera de Ecuador. La recopilación y
+            el tratamiento que realiza Google se rigen por su propia{' '}
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Política de privacidad
+            </a>
+            .
+          </li>
+          <li>
+            <strong>Cómo gestionar o desactivar cookies:</strong> puedes
+            bloquear, limitar o eliminar las cookies en cualquier momento desde
+            la configuración de tu navegador. Si prefieres impedir que Google
+            Analytics registre tus visitas en este y otros sitios, también
+            puedes instalar el{' '}
+            <a
+              href="https://tools.google.com/dlpage/gaoptout"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              complemento de inhabilitación para navegadores de Google Analytics
+            </a>
+            .
+          </li>
+        </ul>
+        <p>
+          Esta página corresponde exclusivamente al sitio local de la{' '}
+          <strong>{site.legalName}</strong> y no sustituye las políticas de
+          otros portales o aplicaciones institucionales de la iglesia (como los
+          sistemas de secretaría o donaciones administrados por la División
+          Sudamericana o la Unión Ecuatoriana).
         </p>
 
         <h2 id="menores">11. Menores de edad</h2>
