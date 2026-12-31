@@ -6,6 +6,9 @@ import tailwindcss from '@tailwindcss/vite';
 // Dominio canónico registrado en Route 53 y conectado a AWS Amplify Hosting.
 export default defineConfig({
   site: 'https://iasdeldoradoquito.com',
+  build: {
+    inlineStylesheets: 'always'
+  },
   integrations: [
     sitemap({
       filter: (page) =>

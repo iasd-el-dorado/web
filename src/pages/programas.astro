@@ -27,11 +27,27 @@ const rhythmByDay = dayOrder
     items: site.weeklyRhythm.filter((item) => item.day === day)
   }))
   .filter((group) => group.items.length > 0);
+const allPrograms = programsByCategory('todos');
+const programsJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Programas y ministerios — IASD El Dorado, Quito',
+  numberOfItems: allPrograms.length,
+  itemListElement: allPrograms.map((program, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: program.name,
+    description: program.description,
+    url: `${site.url}/programas#${program.slug}`
+  }))
+};
 ---
 
 <BaseLayout
   title="Programas y ministerios"
   description="Escuela Sabática, culto de adoración, Sociedad de Jóvenes, clubes infantiles, música, grupos pequeños, ministerios de la mujer y del hombre, y acción social: conoce los 10 programas de la IASD El Dorado en Quito."
+  breadcrumb="Programas"
+  jsonLd={programsJsonLd}
 >
   <PageHero
     eyebrow="Programas y ministerios"

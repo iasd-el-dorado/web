@@ -1,0 +1,22 @@
+{
+  "name": "Iglesia Adventista del Séptimo Día El Dorado",
+  "short_name": "IASD El Dorado",
+  "description": "Sitio oficial de la Iglesia Adventista del Séptimo Día El Dorado, Quito, Ecuador.",
+  "lang": "es-EC",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#2F557F",
+  "background_color": "#fefcf7",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
