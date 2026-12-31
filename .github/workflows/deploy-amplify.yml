@@ -1,0 +1,94 @@
+name: Deploy to AWS Amplify
+
+on:
+  push:
+    branches:
+      - main
+      - feat/amplify
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-2
+  AMPLIFY_APP_ID: d1nzxlktdjk23
+  AWS_ROLE_ARN: arn:aws:iam::879987890696:role/iasd-el-dorado-web-github-deploy
+
+jobs:
+  deploy:
+    name: Build & Deploy (${{ github.ref_name }})
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm check
+
+      - name: Build static site
+        run: pnpm build
+
+      - name: Package dist artifact
+        run: |
+          cd dist
+          zip -r ../dist.zip .
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy branch to AWS Amplify Hosting
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Amplify exige nombres de rama sin '/' (ej. feat/amplify -> feat-amplify)
+          BRANCH_NAME="${GITHUB_REF_NAME//\//-}"
+          STAGE="DEVELOPMENT"
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            STAGE="PRODUCTION"
+          fi
+
+          if ! aws amplify get-branch --app-id "$AMPLIFY_APP_ID" --branch-name "$BRANCH_NAME" >/dev/null 2>&1; then
+            aws amplify create-branch \
+              --app-id "$AMPLIFY_APP_ID" \
+              --branch-name "$BRANCH_NAME" \
+              --stage "$STAGE" \
+              --no-enable-auto-build >/dev/null
+          fi
+
+          DEPLOYMENT_JSON=$(aws amplify create-deployment \
+            --app-id "$AMPLIFY_APP_ID" \
+            --branch-name "$BRANCH_NAME" \
+            --output json)
+
+          JOB_ID=$(echo "$DEPLOYMENT_JSON" | jq -r '.jobId')
+          UPLOAD_URL=$(echo "$DEPLOYMENT_JSON" | jq -r '.zipUploadUrl')
+
+          curl -fsSL -T dist.zip "$UPLOAD_URL"
+
+          aws amplify start-deployment \
+            --app-id "$AMPLIFY_APP_ID" \
+            --branch-name "$BRANCH_NAME" \
+            --job-id "$JOB_ID" >/dev/null
+
+          echo "Desplegado job $JOB_ID en rama '$BRANCH_NAME' (stage: $STAGE)."
+          echo "URL: https://${BRANCH_NAME}.${AMPLIFY_APP_ID}.amplifyapp.com"
