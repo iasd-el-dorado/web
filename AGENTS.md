@@ -32,7 +32,7 @@
   registrar. Existe otra iglesia adventista «El Dorado» en Guayaquil, por lo que se
   recomienda `iasdeldoradoquito.com`. La decisión es de la junta (ver README →
   «Estado actual y decisiones pendientes»).
-- **Repositorio:** `git@github.com:iferpaz7/iasd-el-dorado.git`. Ramas relevantes:
+- **Repositorio:** `git@github.com:iasd-el-dorado/web.git`. Ramas relevantes:
   `main` (demo) y `feat/amplify` (dominio provisional). **No** fusiones
   `feat/amplify` en `main` hasta que el dominio definitivo esté aprobado y
   registrado.
