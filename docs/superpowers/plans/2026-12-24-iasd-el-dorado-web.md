@@ -1,5 +1,9 @@
 # Plan de implementación — Sitio web IASD El Dorado
 
+> **Documento histórico (2026-12-24).** Plan inicial ya ejecutado; no describe la
+> demo publicada ni la propuesta de migración a AWS. El estado vigente está en
+> [`README.md`](../../../README.md) y [`AGENTS.md`](../../../AGENTS.md).
+
 **Fecha:** 2026-12-24
 **Spec:** `docs/superpowers/specs/2026-12-24-iasd-el-dorado-web-design.md`
 **Directorio:** `C:\Users\iferp\src\orgs\iasd-el-dorado`

@@ -17,8 +17,11 @@ export const site = {
   country: 'Ecuador',
   locale: 'es_EC',
   /**
-   * Dominio principal elegido: iasdeldorado.com. Reserva iasdeldorado.org
-   * para redirigir con 301 al dominio principal.
+   * Dominio canónico PROVISIONAL (rama feat/amplify): iasdeldorado.com.
+   * Pendiente de decisión de la junta: por el homónimo de Guayaquil se
+   * recomienda iasdeldoradoquito.com. Al cambiarlo, actualiza también
+   * astro.config.mjs, public/robots.txt y src/pages/og-card.astro, y
+   * regenera public/og-image.png. Ver README → Dominio.
    */
   url: 'https://iasdeldorado.com',
   tagline: 'Una familia. Un lugar. Una esperanza.',

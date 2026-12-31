@@ -1,5 +1,10 @@
 # IASD El Dorado — Sitio web oficial local
 
+> **Documento histórico (2026-12-24).** Recoge el diseño y el alcance iniciales
+> (sitio estático en Netlify). Para el estado vigente —demo publicada, propuesta de
+> migración a AWS Amplify, dominio pendiente y datos por confirmar— consulta
+> [`README.md`](../../../README.md) y [`AGENTS.md`](../../../AGENTS.md).
+
 ## Intención
 
 Crear la presencia digital de la **Iglesia Adventista del Séptimo Día (IASD) El Dorado, Quito, Ecuador**: un sitio cálido, claro y confiable que ayude a alguien que no conoce la iglesia a dar su primer paso, y que facilite a la congregación invitar, acompañar y servir.

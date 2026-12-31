@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Dominio principal: iasdeldorado.com (.org se reserva para redirigir).
+// Dominio canónico provisional: iasdeldorado.com (pendiente de aprobación; ver README).
 export default defineConfig({
   site: 'https://iasdeldorado.com',
   integrations: [
