@@ -88,7 +88,32 @@ const ga4Id = import.meta.env.PUBLIC_GA4_ID?.trim() || '';
         content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
       />
     )}
-    <meta name="theme-color" content="#2F557F" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#2F557F"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#0E1C2B"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          const m = localStorage.getItem('iasd-theme') || 'system';
+          const d =
+            m === 'dark' ||
+            (m === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          const r = document.documentElement;
+          r.classList.toggle('dark', d);
+          r.style.colorScheme = d ? 'dark' : 'light';
+        } catch {
+          // Ignorar errores de almacenamiento restringido.
+        }
+      })();
+    </script>
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />

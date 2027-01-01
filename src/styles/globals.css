@@ -3,6 +3,9 @@
 @import '@fontsource-variable/fraunces/standard-italic.css';
 @import 'tailwindcss';
 
+/* Tailwind CSS v4: variante dark controlada por clase .dark en <html> (docs oficiales). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Tipografía local */
   --font-sans:
@@ -431,4 +434,107 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ============================================================================
+   Modo oscuro editorial (System / Light / Dark — controlado por .dark en <html>)
+   Mantiene intactos los bloques azul marino (hero, cta, footer) y adapta
+   superficies marfil, tarjetas, formularios y tipografía con contraste AA.
+   ============================================================================ */
+:root.dark {
+  color-scheme: dark;
+}
+
+:root.dark body {
+  background-color: #0b1623;
+  color: #e6edf5;
+}
+
+:root.dark main .bg-cream-50,
+:root.dark main .bg-cream-100 {
+  background-color: #0e1c2b;
+}
+
+:root.dark main .bg-cream-200 {
+  background-color: #132539;
+}
+
+:root.dark main .bg-white,
+:root.dark .card {
+  background-color: #132436;
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+:root.dark main .bg-cream-50 .text-ink-900,
+:root.dark main .bg-cream-100 .text-ink-900,
+:root.dark main .bg-white .text-ink-900,
+:root.dark main .card .text-ink-900,
+:root.dark main .bg-cream-50 .text-denim-900,
+:root.dark main .bg-cream-100 .text-denim-900,
+:root.dark main .bg-white .text-denim-900,
+:root.dark main .card .text-denim-900,
+:root.dark main .bg-cream-50 .text-denim-800,
+:root.dark main .bg-cream-100 .text-denim-800,
+:root.dark main .bg-white .text-denim-800,
+:root.dark main .card .text-denim-800,
+:root.dark
+  main
+  > section:not(.bg-denim-950):not(.bg-denim-900):not(.bg-denim-800)
+  .text-ink-900,
+:root.dark
+  main
+  > section:not(.bg-denim-950):not(.bg-denim-900):not(.bg-denim-800)
+  .text-denim-900,
+:root.dark
+  main
+  > section:not(.bg-denim-950):not(.bg-denim-900):not(.bg-denim-800)
+  .text-denim-800 {
+  color: #f3ede0;
+}
+
+:root.dark main .text-ink-600,
+:root.dark main .text-ink-700,
+:root.dark main .text-ink-800 {
+  color: #c2d0de;
+}
+
+:root.dark main .border-ink-900\/8,
+:root.dark main .border-ink-900\/10,
+:root.dark main .border-ink-200 {
+  border-color: rgb(255 255 255 / 0.12);
+}
+
+:root.dark .field-label {
+  color: #e6edf5;
+}
+
+:root.dark .field-input,
+:root.dark .field-select,
+:root.dark .field-textarea {
+  background-color: #0b1623;
+  border-color: rgb(255 255 255 / 0.18);
+  color: #f3ede0;
+}
+
+:root.dark .field-input::placeholder,
+:root.dark .field-textarea::placeholder {
+  color: #8ea3b8;
+}
+
+:root.dark .btn-outline {
+  border-color: rgb(255 255 255 / 0.25);
+  color: #f3ede0;
+}
+
+:root.dark .btn-outline:hover {
+  background-color: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+:root.dark .link-arrow {
+  color: var(--color-gold-300);
+}
+
+:root.dark .link-arrow:hover {
+  color: #ffffff;
 }

@@ -1,0 +1,96 @@
+---
+interface Props {
+  compact?: boolean;
+  class?: string;
+}
+
+const { compact = false, class: className = '' } = Astro.props;
+
+const options = [
+  { mode: 'light', label: 'Claro' },
+  { mode: 'system', label: 'Sistema' },
+  { mode: 'dark', label: 'Oscuro' }
+] as const;
+---
+
+<div
+  role="group"
+  aria-label="Tema visual"
+  class:list={[
+    'inline-flex items-center rounded-full border border-denim-800/15 bg-cream-100 p-1 dark:border-white/15 dark:bg-denim-900',
+    className
+  ]}
+>
+  {options.map(({ mode, label }) => (
+    <button
+      type="button"
+      data-theme-option={mode}
+      aria-pressed="false"
+      aria-label={`Tema ${label}`}
+      title={`Tema: ${label}`}
+      class:list={[
+        'inline-flex items-center justify-center gap-1 rounded-full text-xs font-medium text-ink-600 transition hover:text-denim-900 aria-pressed:bg-white aria-pressed:text-denim-900 aria-pressed:shadow-xs dark:text-cream-100/75 dark:hover:text-white dark:aria-pressed:bg-denim-700 dark:aria-pressed:text-white',
+        compact ? 'size-8' : 'flex-1 px-3 py-1.5'
+      ]}
+    >
+      {mode === 'light' && (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 5.66-1.41 1.41m14.14-14.14-1.41 1.41" />
+        </svg>
+      )}
+      {mode === 'system' && (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="20" height="14" x="2" y="3" rx="2" />
+          <line x1="8" x2="16" y1="21" y2="21" />
+          <line x1="12" x2="12" y1="17" y2="21" />
+        </svg>
+      )}
+      {mode === 'dark' && (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      )}
+      {!compact && <span>{label}</span>}
+    </button>
+  ))}
+</div>
+
+<script>
+  import { initThemeToggle } from '../scripts/theme';
+
+  initThemeToggle();
+</script>

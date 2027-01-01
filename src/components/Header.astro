@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
 
 const path = Astro.url.pathname;
@@ -23,19 +24,20 @@ const isActive = (href: string): boolean =>
   </div>
 </div>
 
-<header class="sticky top-0 z-50 border-b border-ink-900/8 bg-cream-50/92 backdrop-blur-md supports-[backdrop-filter]:bg-cream-50/85">
+<header class="sticky top-0 z-50 border-b border-ink-900/8 bg-cream-50/92 backdrop-blur-md supports-[backdrop-filter]:bg-cream-50/85 dark:border-white/10 dark:bg-denim-950/92 dark:supports-[backdrop-filter]:bg-denim-950/85">
   <div class="shell flex h-[4.75rem] items-center justify-between gap-4">
     <a href="/" class="flex shrink-0 items-center gap-3 rounded-lg">
-      <Logo class="h-10 w-auto sm:h-11" />
+      <Logo class="h-10 w-auto sm:h-11 dark:hidden" />
+      <Logo variant="white" class="hidden h-10 w-auto sm:h-11 dark:block" />
       <span
-        class="hidden h-9 w-px bg-denim-800/20 sm:block"
+        class="hidden h-9 w-px bg-denim-800/20 sm:block dark:bg-white/20"
         aria-hidden="true"
       ></span>
       <span class="hidden sm:block">
-        <span class="block font-display text-[1.15rem] leading-none font-medium tracking-[-0.02em] text-denim-900">
+        <span class="block font-display text-[1.15rem] leading-none font-medium tracking-[-0.02em] text-denim-900 dark:text-cream-50">
           El Dorado
         </span>
-        <span class="mt-1 block text-[0.6rem] leading-none font-semibold tracking-[0.2em] text-ink-600 uppercase">
+        <span class="mt-1 block text-[0.6rem] leading-none font-semibold tracking-[0.2em] text-ink-600 uppercase dark:text-cream-100/70">
           Quito · Ecuador
         </span>
       </span>
@@ -50,10 +52,10 @@ const isActive = (href: string): boolean =>
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
               class:list={[
-                'relative rounded-sm py-2 text-[0.94rem] font-medium transition-colors hover:text-denim-800',
+                'relative rounded-sm py-2 text-[0.94rem] font-medium transition-colors hover:text-denim-800 dark:hover:text-white',
                 isActive(item.href)
-                  ? 'text-denim-900 after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-gold-500'
-                  : 'text-ink-600'
+                  ? 'text-denim-900 after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-gold-500 dark:text-white'
+                  : 'text-ink-600 dark:text-cream-100/75'
               ]}
             >
               {item.label}
@@ -64,11 +66,12 @@ const isActive = (href: string): boolean =>
     </nav>
 
     <div class="flex items-center gap-2.5">
+      <ThemeToggle compact class="hidden sm:inline-flex" />
       <a
         href={site.portalUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-outline btn-sm hidden lg:inline-flex"
+        class="btn btn-outline btn-sm hidden lg:inline-flex dark:border-white/25 dark:text-cream-50 dark:hover:bg-white/10"
         aria-label="Abrir Portal de la iglesia (se abre en una pestaña nueva)"
       >
         Portal
@@ -85,7 +88,7 @@ const isActive = (href: string): boolean =>
 
       <button
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-denim-800/20 text-denim-900 transition hover:bg-denim-50 lg:hidden"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-denim-800/20 text-denim-900 transition hover:bg-denim-50 lg:hidden dark:border-white/20 dark:text-cream-50 dark:hover:bg-white/10"
         data-menu-toggle
         aria-expanded="false"
         aria-controls="menu-movil"
@@ -105,7 +108,7 @@ const isActive = (href: string): boolean =>
     id="menu-movil"
     data-mobile-menu
     hidden
-    class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-ink-900/8 bg-cream-50 shadow-[0_30px_60px_-25px_rgb(14_28_43/0.45)] lg:hidden"
+    class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-ink-900/8 bg-cream-50 shadow-[0_30px_60px_-25px_rgb(14_28_43/0.45)] lg:hidden dark:border-white/10 dark:bg-denim-950"
   >
     <div class="shell py-6">
       <p class="eyebrow text-gold-700">Explora</p>
@@ -117,7 +120,7 @@ const isActive = (href: string): boolean =>
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 data-menu-link
-                class="group flex items-center justify-between py-4 font-display text-[1.7rem] leading-none font-medium tracking-[-0.025em] text-denim-900 transition-colors hover:text-denim-600"
+                class="group flex items-center justify-between py-4 font-display text-[1.7rem] leading-none font-medium tracking-[-0.025em] text-denim-900 transition-colors hover:text-denim-600 dark:text-cream-50 dark:hover:text-gold-300"
               >
                 <span>
                   <span class="mr-4 font-sans text-xs font-semibold tracking-[0.16em] text-gold-700">
@@ -165,7 +168,14 @@ const isActive = (href: string): boolean =>
         </a>
       </div>
 
-      <p class="mt-6 flex items-center gap-2 text-sm text-ink-600">
+      <div class="mt-6">
+        <p class="mb-2 text-xs font-semibold tracking-[0.16em] text-ink-600 uppercase dark:text-cream-100/70">
+          Apariencia
+        </p>
+        <ThemeToggle class="w-full" />
+      </div>
+
+      <p class="mt-6 flex items-center gap-2 text-sm text-ink-600 dark:text-cream-100/75">
         <Icon name="map-pin" size={16} class="text-gold-700" />
         {site.location.sector} · {site.location.city}
       </p>
