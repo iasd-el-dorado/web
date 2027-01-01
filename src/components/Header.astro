@@ -43,7 +43,7 @@ const isActive = (href: string): boolean =>
     </a>
 
     <nav aria-label="Navegación principal" class="hidden lg:block">
-      <ul class="flex items-center gap-8">
+      <ul class="flex items-center gap-6 xl:gap-8">
         {site.nav.map((item) => (
           <li>
             <a
@@ -64,6 +64,16 @@ const isActive = (href: string): boolean =>
     </nav>
 
     <div class="flex items-center gap-2.5">
+      <a
+        href={site.portalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline btn-sm hidden lg:inline-flex"
+        aria-label="Abrir Portal de la iglesia (se abre en una pestaña nueva)"
+      >
+        Portal
+        <Icon name="arrow-up-right" size={15} />
+      </a>
       <a
         href="/visitanos#planifica"
         class="btn btn-gold btn-sm hidden md:inline-flex"
@@ -142,6 +152,16 @@ const isActive = (href: string): boolean =>
         >
           Quiero donar
           <Icon name="heart" size={18} />
+        </a>
+        <a
+          href={site.portalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline w-full sm:col-span-2"
+          data-menu-link
+        >
+          Portal de la iglesia
+          <Icon name="arrow-up-right" size={18} />
         </a>
       </div>
 

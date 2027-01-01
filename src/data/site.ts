@@ -24,6 +24,7 @@ export const site = {
    * regenera public/og-image.png. Ver README → Dominio.
    */
   url: 'https://iasdeldoradoquito.com',
+  portalUrl: 'https://app.iasdeldoradoquito.com',
   tagline: 'Una familia. Un lugar. Una esperanza.',
   description:
     'Iglesia Adventista del Séptimo Día El Dorado, en Quito. Ven a conocernos: tenemos un lugar para ti y para tu familia. Consulta nuestros programas, planifica tu visita o escríbenos.',
