@@ -31,7 +31,7 @@ jobs:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      - name: Load GA4 measurement ID (production only)
+      - name: Load GA4 measurement ID and forms API URL (production only)
         if: github.ref_name == 'main'
         shell: bash
         run: |
@@ -42,6 +42,17 @@ jobs:
             --query "Parameter.Value" \
             --output text)
           echo "PUBLIC_GA4_ID=${GA4_ID}" >> "$GITHUB_ENV"
+
+          # Opcional hasta que se aplique modules/forms-api en Terraform.
+          if FORMS_API_URL=$(aws ssm get-parameter \
+            --name "/iasd-el-dorado/prod/forms-api-url" \
+            --region "$AWS_REGION" \
+            --query "Parameter.Value" \
+            --output text 2>/dev/null); then
+            echo "PUBLIC_FORMS_API_URL=${FORMS_API_URL}" >> "$GITHUB_ENV"
+          else
+            echo "Parámetro /iasd-el-dorado/prod/forms-api-url aún no existe; se omite."
+          fi
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4

@@ -1,8 +1,10 @@
 /**
  * Formularios progresivos de IASD El Dorado.
  *
- * - En producción (Netlify): envía con fetch a `/` en formato urlencoded, que
- *   Netlify Forms captura e incluye en las notificaciones configuradas.
+ * - Si `PUBLIC_FORMS_API_URL` está definido (producción AWS): envía JSON a
+ *   `${PUBLIC_FORMS_API_URL}/v1/forms` (API Gateway HTTP API → Lambda →
+ *   Aurora DSQL + Amazon SES).
+ * - Si no está definido: conserva el envío urlencoded a `/` como respaldo.
  * - En localhost / 127.0.0.1 / file: funciona en modo demostración: valida,
  *   simula el envío y guarda una copia en localStorage (nunca en un servidor).
  *
@@ -11,6 +13,9 @@
 type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const DEMO_STORAGE_KEY = 'iasd-eldorado-demo-submissions';
+const FORMS_API_URL = (import.meta.env.PUBLIC_FORMS_API_URL ?? '')
+  .trim()
+  .replace(/\/+$/, '');
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_PATTERN = /^[+\d][\d\s().-]{6,23}$/;
 
@@ -514,6 +519,48 @@ function setupForm(form: HTMLFormElement, params: URLSearchParams): void {
           data: record,
           date: new Date().toISOString()
         });
+      } else if (FORMS_API_URL) {
+        const response = await fetch(`${FORMS_API_URL}/v1/forms`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ form: formName, fields: record })
+        });
+
+        if (!response.ok) {
+          if (response.status === 429) {
+            showAlert(
+              form,
+              'Recibimos varios envíos seguidos. Espera un minuto e inténtalo de nuevo.'
+            );
+            live.textContent = 'Demasiados intentos; espera un momento.';
+            return;
+          }
+
+          if (response.status === 400) {
+            const payload = (await response.json().catch(() => null)) as {
+              errors?: Record<string, string>;
+              error?: string;
+            } | null;
+
+            if (payload?.errors) {
+              for (const [name, message] of Object.entries(payload.errors)) {
+                const field = form.querySelector<FieldElement>(
+                  `[name="${CSS.escape(name)}"]`
+                );
+                if (field) setFieldError(field, message);
+              }
+            }
+            showAlert(
+              form,
+              payload?.error ||
+                'Hay campos por revisar. Corrige los datos marcados e inténtalo de nuevo.'
+            );
+            live.textContent = 'Hay campos por revisar.';
+            return;
+          }
+
+          throw new Error(`Respuesta HTTP ${response.status}`);
+        }
       } else {
         const body = new URLSearchParams();
         formData.forEach((value, key) => {
