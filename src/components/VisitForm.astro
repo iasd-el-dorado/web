@@ -1,5 +1,4 @@
 ---
-import AndeanBand from './AndeanBand.astro';
 import Icon from './Icon.astro';
 
 const p = (name: string): string => `visita-${name}`;
@@ -23,7 +22,7 @@ const needs = [
     data-netlify="true"
     data-netlify-honeypot="bot-field"
     novalidate
-    class="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] sm:p-8 md:p-10"
+    class="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] sm:p-8 md:p-10 dark:border-white/10 dark:bg-[#132436]"
   >
     <input type="hidden" name="form-name" value="plan-visita" />
     <p class="hidden" aria-hidden="true">
@@ -33,11 +32,11 @@ const needs = [
       </label>
     </p>
 
-    <p class="eyebrow text-gold-700">Tu primera visita</p>
-    <h2 class="mt-3 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.03em] text-denim-900 sm:text-[2.35rem]">
+    <p class="eyebrow text-gold-700 dark:text-gold-300">Tu primera visita</p>
+    <h2 class="mt-3 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.03em] text-denim-900 sm:text-[2.35rem] dark:text-[#f3ede0]">
       Planifica tu visita
     </h2>
-    <p class="mt-3 max-w-xl text-[0.98rem] leading-relaxed text-ink-600">
+    <p class="mt-3 max-w-xl text-[0.98rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
       Cuéntanos cuándo te gustaría venir. Te escribiremos para confirmar tu
       visita y ayudarte con todo lo que necesites para llegar tranquilo.
     </p>
@@ -46,7 +45,7 @@ const needs = [
       data-form-alert
       role="alert"
       hidden
-      class="mt-6 rounded-2xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm font-medium text-clay-800"
+      class="mt-6 rounded-2xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm font-medium text-clay-800 dark:border-clay-500/40 dark:bg-clay-500/15 dark:text-[#f8c4b2]"
     ></div>
 
     <div class="mt-7 grid gap-5 sm:grid-cols-2">
@@ -113,7 +112,9 @@ const needs = [
       <div>
         <label for={p('telefono')} class="field-label">
           Teléfono o WhatsApp
-          <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
+          <span class="ml-1 text-xs font-normal text-ink-500 dark:text-[#9eb2c6]">
+            (opcional)
+          </span>
         </label>
         <input
           id={p('telefono')}
@@ -139,7 +140,9 @@ const needs = [
       <div>
         <label for={p('fecha')} class="field-label">
           Fecha que te gustaría venir
-          <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
+          <span class="ml-1 text-xs font-normal text-ink-500 dark:text-[#9eb2c6]">
+            (opcional)
+          </span>
         </label>
         <select
           id={p('fecha')}
@@ -152,7 +155,10 @@ const needs = [
         >
           <option value="">Aún no lo sé</option>
         </select>
-        <p id={`${p('fecha')}-hint`} class="mt-1.5 text-xs text-ink-600">
+        <p
+          id={`${p('fecha')}-hint`}
+          class="mt-1.5 text-xs text-ink-600 dark:text-[#a9bacb]"
+        >
           Te mostramos los próximos sábados. ¿Otro día? Cuéntanoslo abajo.
         </p>
         <p
@@ -212,16 +218,18 @@ const needs = [
       <fieldset class="sm:col-span-2">
         <legend class="field-label">
           ¿Hay algo que podamos preparar para ti?
-          <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
+          <span class="ml-1 text-xs font-normal text-ink-500 dark:text-[#9eb2c6]">
+            (opcional)
+          </span>
         </legend>
         <div class="mt-1 grid gap-2.5 sm:grid-cols-2">
           {needs.map((need) => (
-            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-ink-900/8 bg-cream-50 p-3.5 text-sm leading-snug text-ink-700 transition hover:border-denim-300 has-[:checked]:border-denim-400 has-[:checked]:bg-denim-50">
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-ink-900/8 bg-cream-50 p-3.5 text-sm leading-snug text-ink-700 transition hover:border-denim-300 has-[:checked]:border-denim-400 has-[:checked]:bg-denim-50 dark:border-white/12 dark:bg-[#0b1623] dark:text-[#c8d5e3] dark:hover:border-gold-400/40 dark:has-[:checked]:border-gold-400/60 dark:has-[:checked]:bg-denim-800/70">
               <input
                 type="checkbox"
                 name="necesidades"
                 value={need}
-                class="mt-0.5 h-4 w-4 shrink-0 accent-denim-600"
+                class="mt-0.5 h-4 w-4 shrink-0 accent-denim-600 dark:accent-gold-400"
               />
               <span>{need}</span>
             </label>
@@ -232,7 +240,9 @@ const needs = [
       <div class="sm:col-span-2">
         <label for={p('mensaje')} class="field-label">
           ¿Algo más que debamos saber?
-          <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
+          <span class="ml-1 text-xs font-normal text-ink-500 dark:text-[#9eb2c6]">
+            (opcional)
+          </span>
         </label>
         <textarea
           id={p('mensaje')}
@@ -259,18 +269,18 @@ const needs = [
           />
           <label
             for={p('consentimiento')}
-            class="text-sm leading-relaxed text-ink-700"
+            class="text-sm leading-relaxed text-ink-700 dark:text-[#c8d5e3]"
           >
             Autorizo a IASD El Dorado a usar mis datos para coordinar mi visita,
             conforme a la{' '}
             <a
               href="/privacidad"
-              class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 hover:text-denim-900"
+              class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 hover:text-denim-900 dark:text-gold-300 dark:hover:text-white"
             >
               política de privacidad
             </a>
             .
-            <span class="text-clay-600" aria-hidden="true">
+            <span class="text-clay-600 dark:text-[#f6b09a]" aria-hidden="true">
               *
             </span>
           </label>
@@ -285,9 +295,9 @@ const needs = [
     </div>
 
     <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-xs leading-relaxed text-ink-500">
+      <p class="text-xs leading-relaxed text-ink-500 dark:text-[#9eb2c6]">
         Los campos con{' '}
-        <span class="text-clay-600" aria-hidden="true">
+        <span class="text-clay-600 dark:text-[#f6b09a]" aria-hidden="true">
           *
         </span>{' '}
         son obligatorios.
@@ -312,7 +322,10 @@ const needs = [
     tabindex="-1"
     class="relative overflow-hidden rounded-[1.75rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)] sm:p-9 md:p-10"
   >
-    <AndeanBand class="absolute inset-x-0 top-0 h-2.5 w-full text-gold-400/80" />
+    <span
+      class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gold-400"
+      aria-hidden="true"
+    ></span>
     <span class="mt-2 inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold-400 text-ink-900">
       <Icon name="calendar-days" size={27} />
     </span>

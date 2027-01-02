@@ -206,28 +206,32 @@ export const accentStyles: Record<
   { badge: string; iconWrap: string; bar: string; soft: string }
 > = {
   denim: {
-    badge: 'bg-denim-50 text-denim-700 ring-denim-200',
+    badge:
+      'bg-denim-50 text-denim-700 ring-denim-200 dark:bg-denim-500/20 dark:text-denim-100 dark:ring-denim-400/30',
     iconWrap: 'bg-denim-600 text-cream-50',
     bar: 'bg-denim-500',
-    soft: 'bg-denim-50'
+    soft: 'bg-denim-50 dark:bg-denim-500/15'
   },
   gold: {
-    badge: 'bg-gold-100 text-gold-800 ring-gold-200',
+    badge:
+      'bg-gold-100 text-gold-800 ring-gold-200 dark:bg-gold-400/18 dark:text-gold-200 dark:ring-gold-300/30',
     iconWrap: 'bg-gold-400 text-ink-900',
     bar: 'bg-gold-400',
-    soft: 'bg-gold-100'
+    soft: 'bg-gold-100 dark:bg-gold-400/15'
   },
   clay: {
-    badge: 'bg-clay-50 text-clay-800 ring-clay-200',
+    badge:
+      'bg-clay-50 text-clay-800 ring-clay-200 dark:bg-clay-500/22 dark:text-[#f8c4b2] dark:ring-clay-500/35',
     iconWrap: 'bg-clay-600 text-cream-50',
     bar: 'bg-clay-500',
-    soft: 'bg-clay-50'
+    soft: 'bg-clay-50 dark:bg-clay-500/15'
   },
   sage: {
-    badge: 'bg-sage-50 text-sage-800 ring-sage-200',
+    badge:
+      'bg-sage-50 text-sage-800 ring-sage-200 dark:bg-sage-500/22 dark:text-[#cbe0cf] dark:ring-sage-500/35',
     iconWrap: 'bg-sage-600 text-cream-50',
     bar: 'bg-sage-500',
-    soft: 'bg-sage-50'
+    soft: 'bg-sage-50 dark:bg-sage-500/15'
   }
 };
 

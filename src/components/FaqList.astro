@@ -9,19 +9,21 @@ interface Props {
 const { items, class: className = '' } = Astro.props;
 ---
 
-<div class:list={['divide-y divide-ink-900/10', className]}>
+<div
+  class:list={['divide-y divide-ink-900/10 dark:divide-white/10', className]}
+>
   {items.map((item) => (
     <details class="group">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-display text-[1.25rem] leading-snug font-medium tracking-[-0.015em] text-ink-900 transition-colors hover:text-denim-700 [&::-webkit-details-marker]:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-display text-[1.25rem] leading-snug font-medium tracking-[-0.015em] text-ink-900 transition-colors hover:text-denim-700 [&::-webkit-details-marker]:hidden dark:text-[#f3ede0] dark:hover:text-gold-300">
         <span>{item.question}</span>
         <span
-          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink-900/12 bg-cream-50 text-denim-700 transition duration-300 group-open:rotate-180 group-open:border-denim-600 group-open:bg-denim-600 group-open:text-cream-50"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink-900/12 bg-cream-50 text-denim-700 transition duration-300 group-open:rotate-180 group-open:border-denim-600 group-open:bg-denim-600 group-open:text-cream-50 dark:border-white/15 dark:bg-denim-800 dark:text-gold-300 dark:group-open:border-gold-400 dark:group-open:bg-gold-400 dark:group-open:text-ink-900"
           aria-hidden="true"
         >
           <Icon name="chevron-down" size={18} />
         </span>
       </summary>
-      <div class="max-w-3xl pr-4 pb-6 text-[0.98rem] leading-relaxed text-ink-600">
+      <div class="max-w-3xl pr-4 pb-6 text-[0.98rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
         <p>{item.answer}</p>
       </div>
     </details>

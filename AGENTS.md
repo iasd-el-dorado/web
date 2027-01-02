@@ -53,7 +53,7 @@ pnpm generate:og     # regenera public/og-image.png (requiere pnpm build previo)
   (comillas simples, punto y coma, 2 espacios; Tailwind en clases).
 - `pnpm test:e2e` ejecuta `pnpm build && pnpm preview --host 127.0.0.1 --port 4321`
   y prueba en dos proyectos: `escritorio` (1440×900) y `movil` (Pixel 7, 390×844).
-  Son 60 pruebas (30 por proyecto).
+  Son 86 pruebas (43 por proyecto), incluyendo modo claro y oscuro.
 - **Cuidado con el puerto 4321:** Playwright reutiliza un servidor ya activo
   (`reuseExistingServer`). Si tienes un `pnpm preview` viejo abierto, detenlo antes
   de probar o las pruebas correrán contra un build anterior. `CI=1` desactiva la
@@ -61,7 +61,8 @@ pnpm generate:og     # regenera public/og-image.png (requiere pnpm build previo)
 - `pnpm generate:og` necesita Chrome y un `pnpm build` reciente; no se ejecuta en el
   build de Netlify.
 - Las pruebas cubren rutas y SEO (`site.spec.ts`), los tres formularios y honeypot
-  (`forms.spec.ts`) y accesibilidad con axe-core (`a11y.spec.ts`).
+  (`forms.spec.ts`), accesibilidad con axe-core en modo claro y oscuro (`a11y.spec.ts`)
+  y el cambio/persistencia de tema visual (`theme.spec.ts`).
 
 ## Mapa del repositorio
 

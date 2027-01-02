@@ -1,5 +1,4 @@
 ---
-import AndeanBand from './AndeanBand.astro';
 import Icon from './Icon.astro';
 import MountainLines from './MountainLines.astro';
 import SymbolMark from './SymbolMark.astro';
@@ -27,10 +26,13 @@ const {
 } = Astro.props;
 ---
 
-<section class="bg-cream-50 pt-20 pb-20 md:pt-28 md:pb-28">
+<section class="bg-cream-50 pt-20 pb-20 md:pt-28 md:pb-28 dark:bg-[#0b1623]">
   <div class="shell">
-    <div class="relative isolate overflow-hidden rounded-[2.25rem] bg-denim-900 px-6 py-14 text-cream-50 shadow-[var(--shadow-soft)] sm:px-10 md:rounded-[2.75rem] md:px-14 md:py-20">
-      <AndeanBand class="absolute inset-x-0 top-0 h-4 w-full text-gold-400/75" />
+    <div class="relative isolate overflow-hidden rounded-[2.25rem] bg-denim-900 px-6 py-14 text-cream-50 shadow-[var(--shadow-soft)] sm:px-10 md:rounded-[2.75rem] md:px-14 md:py-20 dark:ring-1 dark:ring-white/10">
+      <div
+        class="pointer-events-none absolute inset-x-10 top-0 h-[2px] bg-linear-to-r from-transparent via-gold-400/75 to-transparent sm:inset-x-14"
+        aria-hidden="true"
+      ></div>
       <MountainLines class="pointer-events-none absolute -right-40 -bottom-32 w-[70rem] max-w-none text-cream-50/[0.08]" />
       <SymbolMark
         variant="white"

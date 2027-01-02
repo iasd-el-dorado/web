@@ -1,6 +1,5 @@
 ---
 import { Picture } from 'astro:assets';
-import AndeanBand from '../components/AndeanBand.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
 import MountainLines from '../components/MountainLines.astro';
@@ -152,24 +151,24 @@ const jsonLd: Record<string, unknown> = {
 
 <BaseLayout title="Inicio" description={site.description} jsonLd={jsonLd}>
   <!-- HERO -->
-  <section class="relative overflow-hidden bg-cream-50 pt-10 pb-20 sm:pt-14 md:pt-20 md:pb-28">
+  <section class="relative overflow-hidden bg-cream-50 pt-10 pb-20 sm:pt-14 md:pt-20 md:pb-28 dark:bg-[#0b1623]">
     <div
       class="hero-lines pointer-events-none absolute top-0 left-0 h-[32rem] w-[32rem] opacity-50 [mask-image:radial-gradient(circle_at_top_left,black,transparent_70%)]"
       aria-hidden="true"
     ></div>
-    <MountainLines class="pointer-events-none absolute -right-40 -bottom-12 w-[80rem] max-w-none text-denim-700/[0.07]" />
+    <MountainLines class="pointer-events-none absolute -right-40 -bottom-12 w-[80rem] max-w-none text-denim-700/[0.07] dark:text-cream-50/[0.06]" />
 
     <div class="shell relative">
       <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
         <div class="lg:col-span-7">
-          <p class="eyebrow text-gold-700">
+          <p class="eyebrow text-gold-700 dark:text-gold-300">
             Iglesia Adventista del Séptimo Día · El Dorado, Quito
           </p>
 
-          <h1 class="display mt-6 text-[clamp(2.85rem,6vw,5.35rem)] text-denim-900">
+          <h1 class="display mt-6 text-[clamp(2.85rem,6vw,5.35rem)] text-denim-900 dark:text-[#f3ede0]">
             <span class="block">Hay un lugar</span>
             <span class="block">
-              <em class="relative inline-block text-denim-600">
+              <em class="relative inline-block text-denim-600 dark:text-gold-300">
                 para ti
                 <svg
                   class="absolute -bottom-2 left-0 h-3 w-full text-gold-400 sm:-bottom-3"
@@ -190,11 +189,14 @@ const jsonLd: Record<string, unknown> = {
             </span>
           </h1>
 
-          <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-600 md:text-xl">
+          <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-600 md:text-xl dark:text-[#c8d5e3]">
             Somos una familia que cree en la esperanza y camina con la Biblia.
             Cada sábado abrimos las puertas para adorar, crecer y servir juntos.
             No necesitas tenerlo todo resuelto:{' '}
-            <strong class="font-semibold text-ink-800">ven como estás</strong>.
+            <strong class="font-semibold text-ink-800 dark:text-cream-50">
+              ven como estás
+            </strong>
+            .
           </p>
 
           <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -208,17 +210,29 @@ const jsonLd: Record<string, unknown> = {
             </a>
           </div>
 
-          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-ink-600">
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-ink-600 dark:text-[#c8d5e3]">
             <li class="flex items-center gap-2">
-              <Icon name="check" size={16} class="text-gold-700" />
+              <Icon
+                name="check"
+                size={16}
+                class="text-gold-700 dark:text-gold-300"
+              />
               Sin costo ni compromiso
             </li>
             <li class="flex items-center gap-2">
-              <Icon name="check" size={16} class="text-gold-700" />
+              <Icon
+                name="check"
+                size={16}
+                class="text-gold-700 dark:text-gold-300"
+              />
               Niños bienvenidos
             </li>
             <li class="flex items-center gap-2">
-              <Icon name="check" size={16} class="text-gold-700" />
+              <Icon
+                name="check"
+                size={16}
+                class="text-gold-700 dark:text-gold-300"
+              />
               Ven como estás
             </li>
           </ul>
@@ -226,9 +240,9 @@ const jsonLd: Record<string, unknown> = {
 
         <div class="lg:col-span-5">
           <div class="relative mx-auto max-w-[30rem] lg:mr-0 lg:ml-auto">
-            <SunMark class="animate-sun absolute -top-10 -right-2 h-28 w-28 text-gold-500/70 sm:-right-6 sm:h-36 sm:w-36" />
+            <SunMark class="animate-sun absolute -top-10 -right-2 h-28 w-28 text-gold-500/70 sm:-right-6 sm:h-36 sm:w-36 dark:text-gold-400/35" />
 
-            <div class="relative ml-8 overflow-hidden rounded-t-[13rem] rounded-b-[2.5rem] border-[6px] border-white bg-denim-100 shadow-[var(--shadow-soft)] sm:ml-12">
+            <div class="relative ml-8 overflow-hidden rounded-t-[13rem] rounded-b-[2.5rem] border-[6px] border-white bg-denim-100 shadow-[var(--shadow-soft)] sm:ml-12 dark:border-denim-800 dark:bg-denim-900">
               <Picture
                 src={panorama}
                 formats={['avif', 'webp']}
@@ -265,15 +279,15 @@ const jsonLd: Record<string, unknown> = {
               </span>
             </div>
 
-            <div class="absolute -right-1 -bottom-7 flex items-center gap-3 rounded-2xl border border-ink-900/8 bg-white px-4 py-3 shadow-[var(--shadow-soft)] sm:right-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-denim-50 text-denim-700">
+            <div class="absolute -right-1 -bottom-7 flex items-center gap-3 rounded-2xl border border-ink-900/8 bg-white px-4 py-3 shadow-[var(--shadow-soft)] sm:right-0 dark:border-white/12 dark:bg-[#132436]">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-denim-50 text-denim-700 dark:bg-denim-800 dark:text-gold-300">
                 <Icon name="clock" size={19} />
               </span>
               <span>
-                <span class="block text-[0.62rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
+                <span class="block text-[0.7rem] font-semibold tracking-[0.14em] text-gold-700 uppercase dark:text-gold-300">
                   Culto de adoración
                 </span>
-                <span class="block font-display text-lg leading-tight font-medium text-denim-900">
+                <span class="block font-display text-lg leading-tight font-medium text-denim-900 dark:text-[#f3ede0]">
                   Sábados · 10:30
                 </span>
               </span>
@@ -286,23 +300,25 @@ const jsonLd: Record<string, unknown> = {
 
   <!-- PRIMEROS PASOS -->
   <section
-    class="border-y border-ink-900/8 bg-cream-100 py-10 md:py-12"
+    class="border-y border-ink-900/8 bg-cream-100 py-10 md:py-12 dark:border-white/10 dark:bg-[#0f1d2e]"
     aria-label="Primeros pasos"
   >
     <div class="shell grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {quickLinks.map((item) => (
         <a
           href={item.href}
-          class="group flex flex-col rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1 hover:border-gold-300 hover:shadow-[var(--shadow-soft)]"
+          class="group flex flex-col rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1 hover:border-gold-300 hover:shadow-[var(--shadow-soft)] dark:border-white/10 dark:bg-[#132436] dark:hover:border-gold-400/50"
         >
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50 dark:bg-denim-800 dark:text-gold-300 dark:group-hover:bg-gold-400 dark:group-hover:text-ink-900">
             <Icon name={item.icon} size={21} />
           </span>
-          <h2 class="mt-4 font-display text-[1.35rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+          <h2 class="mt-4 font-display text-[1.35rem] leading-tight font-medium tracking-[-0.02em] text-denim-900 dark:text-[#f3ede0]">
             {item.title}
           </h2>
-          <p class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.text}</p>
-          <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-denim-700">
+          <p class="mt-1.5 text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
+            {item.text}
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-denim-700 dark:text-gold-300">
             {item.cta}
             <Icon
               name="arrow-right"
@@ -316,15 +332,18 @@ const jsonLd: Record<string, unknown> = {
   </section>
 
   <!-- HORARIOS -->
-  <section class="section bg-cream-50" id="horarios">
+  <section class="section bg-cream-50 dark:bg-[#0b1623]" id="horarios">
     <div class="shell">
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div class="max-w-2xl">
-          <p class="eyebrow text-gold-700">Nos reunimos cada semana</p>
-          <h2 class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900">
-            Tu sábado <em class="text-denim-600">empieza aquí</em>.
+          <p class="eyebrow text-gold-700 dark:text-gold-300">
+            Nos reunimos cada semana
+          </p>
+          <h2 class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900 dark:text-[#f3ede0]">
+            Tu sábado{' '}
+            <em class="text-denim-600 dark:text-gold-300">empieza aquí</em>.
           </h2>
-          <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
             Un día para descansar de la prisa, estudiar la Biblia y encontrarte
             con personas que quieren caminar contigo. Estos son nuestros
             encuentros principales.
@@ -345,15 +364,21 @@ const jsonLd: Record<string, unknown> = {
   </section>
 
   <!-- PROGRAMAS -->
-  <section class="section relative overflow-hidden bg-cream-100" id="programas">
+  <section
+    class="section relative overflow-hidden bg-cream-100 dark:bg-[#0f1d2e]"
+    id="programas"
+  >
     <div class="shell relative">
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div class="max-w-2xl">
-          <p class="eyebrow text-gold-700">Programas y ministerios</p>
-          <h2 class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900">
-            Una semana llena de <em class="text-denim-600">encuentros</em>.
+          <p class="eyebrow text-gold-700 dark:text-gold-300">
+            Programas y ministerios
+          </p>
+          <h2 class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900 dark:text-[#f3ede0]">
+            Una semana llena de{' '}
+            <em class="text-denim-600 dark:text-gold-300">encuentros</em>.
           </h2>
-          <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
             Del estudio de la Biblia a la aventura de los clubes infantiles: hay
             espacios para cada edad y cada etapa de la vida. Descubre dónde
             encajas.
@@ -366,8 +391,11 @@ const jsonLd: Record<string, unknown> = {
       </div>
 
       <div class="mt-12 grid gap-5 lg:grid-cols-12">
-        <article class="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)] sm:p-10 lg:col-span-5">
-          <AndeanBand class="absolute inset-x-0 top-0 h-3 w-full text-gold-400/80" />
+        <article class="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)] sm:p-10 lg:col-span-5 dark:ring-1 dark:ring-white/10">
+          <span
+            class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gold-400"
+            aria-hidden="true"
+          ></span>
           <SunMark class="pointer-events-none absolute -right-16 -bottom-16 h-56 w-56 text-gold-400/12" />
 
           <div class="relative flex h-full flex-col">
@@ -375,7 +403,7 @@ const jsonLd: Record<string, unknown> = {
               <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-400 text-ink-900">
                 <Icon name="sunrise" size={24} />
               </span>
-              <span class="rounded-full border border-cream-50/20 px-3 py-1 text-[0.64rem] font-semibold tracking-[0.16em] text-gold-300 uppercase">
+              <span class="rounded-full border border-cream-50/20 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.14em] text-gold-300 uppercase">
                 Programa destacado
               </span>
             </div>
@@ -401,7 +429,7 @@ const jsonLd: Record<string, unknown> = {
                   <Icon name="calendar-days" size={19} />
                 </span>
                 <div>
-                  <p class="text-[0.62rem] font-semibold tracking-[0.16em] text-gold-300 uppercase">
+                  <p class="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-300 uppercase">
                     Cada sábado
                   </p>
                   <p class="font-display text-lg leading-tight font-medium text-cream-50">
@@ -434,7 +462,7 @@ const jsonLd: Record<string, unknown> = {
             return (
               <a
                 href={`/programas#${program.slug}`}
-                class="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-soft)]"
+                class="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-soft)] dark:border-white/10 dark:bg-[#132436]"
               >
                 <span
                   class:list={['absolute inset-x-0 top-0 h-1', accent.bar]}
@@ -449,28 +477,28 @@ const jsonLd: Record<string, unknown> = {
                   >
                     <Icon name={program.icon} size={21} />
                   </span>
-                  <span class="text-[0.64rem] font-semibold tracking-[0.16em] text-ink-500 uppercase">
+                  <span class="text-[0.7rem] font-semibold tracking-[0.14em] text-ink-500 uppercase dark:text-[#9eb2c6]">
                     {categoryLabels[program.category]}
                   </span>
                 </div>
 
-                <h3 class="mt-5 font-display text-[1.45rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+                <h3 class="mt-5 font-display text-[1.45rem] leading-tight font-medium tracking-[-0.02em] text-denim-900 dark:text-[#f3ede0]">
                   {program.name}
                 </h3>
-                <p class="mt-2 font-display text-[1.05rem] leading-snug text-denim-700 italic">
+                <p class="mt-2 font-display text-[1.05rem] leading-snug text-denim-700 italic dark:text-gold-300">
                   {program.tagline}
                 </p>
 
-                <div class="mt-auto flex items-end justify-between gap-4 border-t border-ink-900/8 pt-5 sm:mt-6">
-                  <p class="flex items-start gap-2 text-xs leading-snug font-medium text-ink-600">
+                <div class="mt-auto flex items-end justify-between gap-4 border-t border-ink-900/8 pt-5 sm:mt-6 dark:border-white/10">
+                  <p class="flex items-start gap-2 text-xs leading-snug font-medium text-ink-600 dark:text-[#c8d5e3]">
                     <Icon
                       name="clock"
                       size={14}
-                      class="mt-0.5 shrink-0 text-gold-700"
+                      class="mt-0.5 shrink-0 text-gold-700 dark:text-gold-300"
                     />
                     <span>{program.schedule}</span>
                   </p>
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50 dark:bg-denim-800 dark:text-gold-300 dark:group-hover:bg-gold-400 dark:group-hover:text-ink-900">
                     <Icon name="arrow-up-right" size={16} />
                   </span>
                 </div>
@@ -483,22 +511,27 @@ const jsonLd: Record<string, unknown> = {
   </section>
 
   <!-- PRIMERA VISITA -->
-  <section class="section bg-cream-50" id="primera-visita">
+  <section class="section bg-cream-50 dark:bg-[#0b1623]" id="primera-visita">
     <div class="shell grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-12">
       <div class="lg:col-span-5">
-        <p class="eyebrow text-gold-700">Tu primera visita</p>
-        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
-          Ven como estás. <em class="text-denim-600">Nosotros te esperamos.</em>
+        <p class="eyebrow text-gold-700 dark:text-gold-300">
+          Tu primera visita
+        </p>
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900 dark:text-[#f3ede0]">
+          Ven como estás.{' '}
+          <em class="text-denim-600 dark:text-gold-300">
+            Nosotros te esperamos.
+          </em>
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+        <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
           Sabemos que llegar por primera vez a una iglesia puede dar nervios.
           Por eso queremos hacerlo sencillo: alguien te recibe, te acompaña y te
           ayuda a sentirte en casa.
         </p>
 
-        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.35rem] leading-snug text-denim-800 italic">
+        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.35rem] leading-snug text-denim-800 italic dark:text-cream-50">
           «Me alegré cuando me dijeron: “Vamos a la casa de Jehová”.»
-          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic">
+          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic dark:text-gold-300">
             Salmos 122:1
           </footer>
         </blockquote>
@@ -518,38 +551,38 @@ const jsonLd: Record<string, unknown> = {
         {firstVisitSteps.map((step, index) => (
           <div
             class:list={[
-              'group flex gap-5 rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-7 sm:p-7',
+              'group flex gap-5 rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-7 sm:p-7 dark:border-white/10 dark:bg-[#132436] dark:hover:border-gold-400/40',
               index === 1 && 'lg:ml-10',
               index === 2 && 'lg:ml-4'
             ]}
           >
             <span
-              class="font-display text-[2.6rem] leading-none font-light tracking-[-0.04em] text-gold-600 sm:text-[3.2rem]"
+              class="font-display text-[2.6rem] leading-none font-light tracking-[-0.04em] text-gold-600 sm:text-[3.2rem] dark:text-gold-300"
               aria-hidden="true"
             >
               {step.number}
             </span>
             <div>
-              <h3 class="font-display text-[1.6rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+              <h3 class="font-display text-[1.6rem] leading-tight font-medium tracking-[-0.02em] text-denim-900 dark:text-[#f3ede0]">
                 {step.title}
               </h3>
-              <p class="mt-2 text-[0.98rem] leading-relaxed text-ink-600">
+              <p class="mt-2 text-[0.98rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                 {step.text}
               </p>
             </div>
           </div>
         ))}
 
-        <div class="flex flex-col gap-4 rounded-[1.75rem] bg-denim-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <div class="flex flex-col gap-4 rounded-[1.75rem] bg-denim-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 dark:border dark:border-white/10 dark:bg-denim-900">
           <div class="flex items-center gap-4">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-denim-600 text-cream-50">
               <Icon name="clock" size={22} />
             </span>
             <div>
-              <p class="text-[0.66rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
+              <p class="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-700 uppercase dark:text-gold-300">
                 Te esperamos
               </p>
-              <p class="font-display text-xl leading-tight font-medium text-denim-900">
+              <p class="font-display text-xl leading-tight font-medium text-denim-900 dark:text-[#f3ede0]">
                 Sábados · 9:00 Escuela Sabática · 10:30 Culto
               </p>
             </div>
@@ -564,21 +597,23 @@ const jsonLd: Record<string, unknown> = {
   </section>
 
   <!-- IDENTIDAD -->
-  <section class="section bg-cream-100">
+  <section class="section bg-cream-100 dark:bg-[#0f1d2e]">
     <div class="shell grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
       <div class="lg:col-span-6">
-        <p class="eyebrow text-gold-700">Nuestra comunidad</p>
-        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
+        <p class="eyebrow text-gold-700 dark:text-gold-300">
+          Nuestra comunidad
+        </p>
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900 dark:text-[#f3ede0]">
           Una familia mundial, con los pies en{' '}
-          <em class="text-denim-600">El Dorado</em>.
+          <em class="text-denim-600 dark:text-gold-300">El Dorado</em>.
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+        <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
           Somos parte de la Iglesia Adventista del Séptimo Día, una comunidad
           presente en todo el mundo. Creemos que la Biblia es la Palabra de
           Dios, que Jesús es la esperanza que el mundo necesita y que el sábado
           es un regalo para descansar y encontrarnos con Él.
         </p>
-        <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-600">
+        <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
           No somos perfectos ni pretendemos tener todas las respuestas. Somos
           personas comunes que descubrieron que la gracia de Dios transforma la
           vida y nos invita a amar, escuchar y servir a quienes tenemos cerca.
@@ -591,15 +626,15 @@ const jsonLd: Record<string, unknown> = {
 
       <div class="space-y-4 lg:col-span-6">
         {values.map((value) => (
-          <div class="flex items-start gap-5 rounded-[1.5rem] border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] sm:p-6">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-gold-800">
+          <div class="flex items-start gap-5 rounded-[1.5rem] border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] sm:p-6 dark:border-white/10 dark:bg-[#132436]">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-gold-800 dark:bg-gold-400/18 dark:text-gold-300">
               <Icon name={value.icon} size={22} />
             </span>
             <div>
-              <h3 class="font-display text-[1.45rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+              <h3 class="font-display text-[1.45rem] leading-tight font-medium tracking-[-0.02em] text-denim-900 dark:text-[#f3ede0]">
                 {value.title}
               </h3>
-              <p class="mt-1.5 text-[0.95rem] leading-relaxed text-ink-600">
+              <p class="mt-1.5 text-[0.95rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                 {value.text}
               </p>
             </div>
@@ -610,10 +645,10 @@ const jsonLd: Record<string, unknown> = {
   </section>
 
   <!-- DONACIÓN -->
-  <section class="section bg-cream-50">
+  <section class="section bg-cream-50 dark:bg-[#0b1623]">
     <div class="shell">
-      <div class="relative overflow-hidden rounded-[2.25rem] bg-gold-100 p-7 sm:p-10 md:rounded-[2.75rem] lg:p-16">
-        <SunMark class="pointer-events-none absolute -top-16 -right-16 h-72 w-72 text-gold-500/30" />
+      <div class="relative overflow-hidden rounded-[2.25rem] bg-gold-100 p-7 sm:p-10 md:rounded-[2.75rem] lg:p-16 dark:border dark:border-gold-400/20 dark:bg-[#172536]">
+        <SunMark class="pointer-events-none absolute -top-16 -right-16 h-72 w-72 text-gold-500/30 dark:text-gold-400/15" />
         <div
           class="hero-lines pointer-events-none absolute -bottom-10 -left-10 h-56 w-56 opacity-40 [mask-image:radial-gradient(circle,black,transparent_70%)]"
           aria-hidden="true"
@@ -621,33 +656,51 @@ const jsonLd: Record<string, unknown> = {
 
         <div class="relative grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
           <div class="lg:col-span-7">
-            <p class="eyebrow text-gold-800">Generosidad que transforma</p>
-            <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.8rem)] text-denim-900">
+            <p class="eyebrow text-gold-800 dark:text-gold-300">
+              Generosidad que transforma
+            </p>
+            <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.8rem)] text-denim-900 dark:text-[#f3ede0]">
               Tu generosidad hace posible{' '}
-              <em class="text-gold-700">la misión</em>.
+              <em class="text-gold-700 dark:text-gold-300">la misión</em>.
             </h2>
-            <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-700">
+            <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-700 dark:text-[#c8d5e3]">
               El diezmo y las ofrendas son una respuesta de gratitud a Dios y
               una forma concreta de sostener la predicación, acompañar a las
               familias y servir a quienes más lo necesitan. Cada aporte, grande
               o pequeño, cuenta.
             </p>
 
-            <ul class="mt-7 grid gap-3 text-[0.95rem] text-ink-700 sm:grid-cols-2">
+            <ul class="mt-7 grid gap-3 text-[0.95rem] text-ink-700 sm:grid-cols-2 dark:text-[#d5e0ec]">
               <li class="flex items-center gap-2.5">
-                <Icon name="check" size={17} class="shrink-0 text-gold-700" />
+                <Icon
+                  name="check"
+                  size={17}
+                  class="shrink-0 text-gold-700 dark:text-gold-300"
+                />
                 Totalmente voluntario
               </li>
               <li class="flex items-center gap-2.5">
-                <Icon name="check" size={17} class="shrink-0 text-gold-700" />
+                <Icon
+                  name="check"
+                  size={17}
+                  class="shrink-0 text-gold-700 dark:text-gold-300"
+                />
                 Sin cobros automáticos en línea
               </li>
               <li class="flex items-center gap-2.5">
-                <Icon name="check" size={17} class="shrink-0 text-gold-700" />
+                <Icon
+                  name="check"
+                  size={17}
+                  class="shrink-0 text-gold-700 dark:text-gold-300"
+                />
                 Puedes elegir el destino
               </li>
               <li class="flex items-center gap-2.5">
-                <Icon name="check" size={17} class="shrink-0 text-gold-700" />
+                <Icon
+                  name="check"
+                  size={17}
+                  class="shrink-0 text-gold-700 dark:text-gold-300"
+                />
                 Comprobante al coordinar tu aporte
               </li>
             </ul>
@@ -664,21 +717,21 @@ const jsonLd: Record<string, unknown> = {
           </div>
 
           <div class="lg:col-span-5">
-            <div class="rounded-[1.75rem] border border-gold-200 bg-white p-6 shadow-[var(--shadow-soft)] sm:p-7">
-              <p class="text-[0.66rem] font-semibold tracking-[0.18em] text-gold-700 uppercase">
+            <div class="rounded-[1.75rem] border border-gold-200 bg-white p-6 shadow-[var(--shadow-soft)] sm:p-7 dark:border-white/10 dark:bg-[#0e1c2b]">
+              <p class="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-700 uppercase dark:text-gold-300">
                 Tres formas de sumarte
               </p>
-              <ul class="mt-5 divide-y divide-ink-900/8">
+              <ul class="mt-5 divide-y divide-ink-900/8 dark:divide-white/10">
                 {site.donations.funds.map((fund) => (
                   <li class="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-100 text-gold-800">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-100 text-gold-800 dark:bg-gold-400/18 dark:text-gold-300">
                       <Icon name={fund.icon} size={19} />
                     </span>
                     <div>
-                      <h3 class="font-display text-[1.25rem] leading-tight font-medium text-denim-900">
+                      <h3 class="font-display text-[1.25rem] leading-tight font-medium text-denim-900 dark:text-[#f3ede0]">
                         {fund.name}
                       </h3>
-                      <p class="mt-1 text-sm leading-relaxed text-ink-600">
+                      <p class="mt-1 text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                         {fund.summary}
                       </p>
                     </div>
@@ -697,14 +750,17 @@ const jsonLd: Record<string, unknown> = {
   </section>
 
   <!-- CONTACTO -->
-  <section class="section bg-cream-100" id="contacto">
+  <section class="section bg-cream-100 dark:bg-[#0f1d2e]" id="contacto">
     <div class="shell grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
       <div class="lg:col-span-5">
-        <p class="eyebrow text-gold-700">Estamos para escucharte</p>
-        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
-          Da el primer paso. <em class="text-denim-600">Hablemos.</em>
+        <p class="eyebrow text-gold-700 dark:text-gold-300">
+          Estamos para escucharte
+        </p>
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900 dark:text-[#f3ede0]">
+          Da el primer paso.{' '}
+          <em class="text-denim-600 dark:text-gold-300">Hablemos.</em>
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+        <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
           ¿Tienes una pregunta, una petición de oración o ganas de visitarnos?
           Escríbenos. Alguien de nuestro equipo leerá tu mensaje y te responderá
           con cariño.
@@ -712,27 +768,31 @@ const jsonLd: Record<string, unknown> = {
 
         <ul class="mt-8 space-y-4">
           <li class="flex items-start gap-4">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)]">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)] dark:border dark:border-white/10 dark:bg-[#132436] dark:text-gold-300">
               <Icon name="message-circle" size={20} />
             </span>
             <div>
-              <p class="font-semibold text-ink-900">Cuéntanos qué necesitas</p>
-              <p class="mt-0.5 text-sm leading-relaxed text-ink-600">
+              <p class="font-semibold text-ink-900 dark:text-[#f3ede0]">
+                Cuéntanos qué necesitas
+              </p>
+              <p class="mt-0.5 text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                 Visitar, estudiar la Biblia, pedir oración, servir o donar.
               </p>
             </div>
           </li>
           <li class="flex items-start gap-4">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)]">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)] dark:border dark:border-white/10 dark:bg-[#132436] dark:text-gold-300">
               <Icon name="shield-check" size={20} />
             </span>
             <div>
-              <p class="font-semibold text-ink-900">Tus datos están seguros</p>
-              <p class="mt-0.5 text-sm leading-relaxed text-ink-600">
+              <p class="font-semibold text-ink-900 dark:text-[#f3ede0]">
+                Tus datos están seguros
+              </p>
+              <p class="mt-0.5 text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                 Solo los usamos para responderte. Lee nuestra{' '}
                 <a
                   href="/privacidad"
-                  class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2"
+                  class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 dark:text-gold-300 dark:hover:text-white"
                 >
                   política de privacidad
                 </a>
@@ -741,21 +801,21 @@ const jsonLd: Record<string, unknown> = {
             </div>
           </li>
           <li class="flex items-start gap-4">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)]">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)] dark:border dark:border-white/10 dark:bg-[#132436] dark:text-gold-300">
               <Icon name="map-pin" size={20} />
             </span>
             <div>
-              <p class="font-semibold text-ink-900">
+              <p class="font-semibold text-ink-900 dark:text-[#f3ede0]">
                 {site.location.exactAddress ||
                   `${site.location.sector} · ${site.location.city}`}
               </p>
-              <p class="mt-0.5 text-sm leading-relaxed text-ink-600">
+              <p class="mt-0.5 text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                 {site.location.exactAddress
                   ? `${site.location.sector} · ${site.location.city}. `
                   : ''}
                 <a
                   href="/visitanos#ubicacion"
-                  class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2"
+                  class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 dark:text-gold-300 dark:hover:text-white"
                 >
                   Mira cómo llegar y qué esperar
                 </a>

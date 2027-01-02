@@ -4,7 +4,6 @@
  * public/og-image.png a 1200×630. No está pensada para visitarse directamente.
  */
 import '../styles/globals.css';
-import AndeanBand from '../components/AndeanBand.astro';
 import Logo from '../components/Logo.astro';
 import MountainLines from '../components/MountainLines.astro';
 import SunMark from '../components/SunMark.astro';
@@ -61,7 +60,10 @@ import SymbolMark from '../components/SymbolMark.astro';
 
       <!-- Columna denim con el símbolo oficial -->
       <div class="relative flex w-[440px] flex-col items-center justify-center overflow-hidden bg-denim-900 text-cream-50">
-        <AndeanBand class="absolute inset-x-0 top-0 h-5 w-full text-gold-400/80" />
+        <span
+          class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gold-400"
+          aria-hidden="true"
+        ></span>
         <MountainLines class="pointer-events-none absolute -right-44 -bottom-20 w-[58rem] max-w-none text-cream-50/[0.09]" />
         <SunMark class="animate-sun pointer-events-none absolute -top-16 -right-16 h-64 w-64 text-gold-400/25" />
 

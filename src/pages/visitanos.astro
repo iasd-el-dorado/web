@@ -1,5 +1,4 @@
 ---
-import AndeanBand from '../components/AndeanBand.astro';
 import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
 import MountainLines from '../components/MountainLines.astro';
@@ -85,41 +84,44 @@ const hasReference = Boolean(site.location.reference);
     description="Sabemos que llegar por primera vez a una iglesia puede dar nervios. Por eso queremos hacerlo sencillo: te ayudamos a llegar, alguien te recibe y te acompaña."
     breadcrumb="Visítanos"
   >
-    <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-600">
+    <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-600 dark:text-[#c8d5e3]">
       <li class="flex items-center gap-2">
-        <Icon name="check" size={16} class="text-gold-700" />
+        <Icon name="check" size={16} class="text-gold-700 dark:text-gold-300" />
         Entrada libre
       </li>
       <li class="flex items-center gap-2">
-        <Icon name="check" size={16} class="text-gold-700" />
+        <Icon name="check" size={16} class="text-gold-700 dark:text-gold-300" />
         Niños bienvenidos
       </li>
       <li class="flex items-center gap-2">
-        <Icon name="check" size={16} class="text-gold-700" />
+        <Icon name="check" size={16} class="text-gold-700 dark:text-gold-300" />
         Sin compromiso
       </li>
     </ul>
   </PageHero>
 
   <!-- HORARIOS -->
-  <section class="section bg-cream-50" id="horarios">
+  <section class="section bg-cream-50 dark:bg-[#0b1623]" id="horarios">
     <div class="shell">
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div class="max-w-2xl">
-          <p class="eyebrow text-gold-700">Nos reunimos cada semana</p>
-          <h2 class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900">
-            Tu sábado <em class="text-denim-600">empieza aquí</em>.
+          <p class="eyebrow text-gold-700 dark:text-gold-300">
+            Nos reunimos cada semana
+          </p>
+          <h2 class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900 dark:text-[#f3ede0]">
+            Tu sábado{' '}
+            <em class="text-denim-600 dark:text-gold-300">empieza aquí</em>.
           </h2>
-          <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
             Estos son nuestros encuentros principales. Llega a la hora que
             puedas: siempre habrá alguien para recibirte.
           </p>
         </div>
-        <div class="shrink-0 rounded-2xl border border-ink-900/8 bg-cream-100 px-5 py-4 text-sm">
-          <p class="text-[0.66rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
+        <div class="shrink-0 rounded-2xl border border-ink-900/8 bg-cream-100 px-5 py-4 text-sm dark:border-white/10 dark:bg-[#132436]">
+          <p class="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-700 uppercase dark:text-gold-300">
             Te esperamos
           </p>
-          <p class="mt-1 font-display text-xl leading-tight font-medium text-denim-900">
+          <p class="mt-1 font-display text-xl leading-tight font-medium text-denim-900 dark:text-[#f3ede0]">
             Sábados · 9:00 y 10:30
           </p>
         </div>
@@ -131,16 +133,16 @@ const hasReference = Boolean(site.location.reference);
         ))}
       </div>
 
-      <div class="mt-6 flex flex-col gap-4 rounded-[1.75rem] border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div class="mt-6 flex flex-col gap-4 rounded-[1.75rem] border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-white/10 dark:bg-[#132436]">
         <div class="flex items-start gap-4">
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-gold-800">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-gold-800 dark:bg-gold-400/18 dark:text-gold-300">
             <Icon name="calendar-days" size={20} />
           </span>
           <div>
-            <p class="font-semibold text-ink-900">
+            <p class="font-semibold text-ink-900 dark:text-[#f3ede0]">
               Además: clubes, jóvenes y música
             </p>
-            <p class="mt-0.5 text-sm leading-relaxed text-ink-600">
+            <p class="mt-0.5 text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
               Los sábados por la tarde se reúnen Aventureros, Conquistadores y
               la Sociedad de Jóvenes. También tenemos grupos pequeños, música y
               ministerios que se reúnen durante el mes.
@@ -156,14 +158,15 @@ const hasReference = Boolean(site.location.reference);
   </section>
 
   <!-- QUÉ ESPERAR -->
-  <section class="section bg-cream-100" id="que-esperar">
+  <section class="section bg-cream-100 dark:bg-[#0f1d2e]" id="que-esperar">
     <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-5">
-        <p class="eyebrow text-gold-700">Qué esperar</p>
-        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
-          Un sábado tranquilo, <em class="text-denim-600">sin sorpresas</em>.
+        <p class="eyebrow text-gold-700 dark:text-gold-300">Qué esperar</p>
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900 dark:text-[#f3ede0]">
+          Un sábado tranquilo,{' '}
+          <em class="text-denim-600 dark:text-gold-300">sin sorpresas</em>.
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+        <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
           No hay código de vestimenta ni requisitos previos. Ven con ropa
           cómoda, con tus preguntas y con tu familia si quieres. Aquí nadie te
           va a poner en evidencia ni te pedirá dinero.
@@ -176,7 +179,7 @@ const hasReference = Boolean(site.location.reference);
             'Las ofrendas son totalmente voluntarias.',
             'Si llegas tarde, entra con confianza.'
           ].map((item) => (
-            <li class="flex items-start gap-3 text-[0.98rem] text-ink-700">
+            <li class="flex items-start gap-3 text-[0.98rem] text-ink-700 dark:text-[#d5e0ec]">
               <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-denim-600 text-cream-50">
                 <Icon name="check" size={14} />
               </span>
@@ -185,9 +188,9 @@ const hasReference = Boolean(site.location.reference);
           ))}
         </ul>
 
-        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.35rem] leading-snug text-denim-800 italic">
+        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.35rem] leading-snug text-denim-800 italic dark:text-cream-50">
           «Me alegré cuando me dijeron: “Vamos a la casa de Jehová”.»
-          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic">
+          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic dark:text-gold-300">
             Salmos 122:1
           </footer>
         </blockquote>
@@ -207,20 +210,20 @@ const hasReference = Boolean(site.location.reference);
         {expected.map((step, index) => (
           <div
             class:list={[
-              'group flex gap-5 rounded-[1.6rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-6 sm:p-7',
+              'group flex gap-5 rounded-[1.6rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-6 sm:p-7 dark:border-white/10 dark:bg-[#132436] dark:hover:border-gold-400/40',
               index === 1 && 'lg:ml-8',
               index === 2 && 'lg:ml-2',
               index === 3 && 'lg:ml-10'
             ]}
           >
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50 dark:bg-denim-800 dark:text-gold-300 dark:group-hover:bg-gold-400 dark:group-hover:text-ink-900">
               <Icon name={step.icon} size={22} />
             </span>
             <div>
-              <h3 class="font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+              <h3 class="font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em] text-denim-900 dark:text-[#f3ede0]">
                 {step.title}
               </h3>
-              <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-600">
+              <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                 {step.text}
               </p>
             </div>
@@ -231,10 +234,13 @@ const hasReference = Boolean(site.location.reference);
   </section>
 
   <!-- CÓMO LLEGAR -->
-  <section class="section bg-cream-50" id="ubicacion">
+  <section class="section bg-cream-50 dark:bg-[#0b1623]" id="ubicacion">
     <div class="shell grid gap-5 lg:grid-cols-12">
-      <div class="relative isolate overflow-hidden rounded-[2.25rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)] sm:p-10 lg:col-span-7 lg:p-12">
-        <AndeanBand class="absolute inset-x-0 top-0 h-3.5 w-full text-gold-400/80" />
+      <div class="relative isolate overflow-hidden rounded-[2.25rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)] sm:p-10 lg:col-span-7 lg:p-12 dark:ring-1 dark:ring-white/10">
+        <span
+          class="pointer-events-none absolute inset-x-10 top-0 h-[2px] bg-linear-to-r from-transparent via-gold-400/75 to-transparent"
+          aria-hidden="true"
+        ></span>
         <MountainLines class="pointer-events-none absolute -right-44 -bottom-28 w-[64rem] max-w-none text-cream-50/[0.08]" />
         <SunMark class="animate-sun pointer-events-none absolute -top-14 -right-14 h-56 w-56 text-gold-400/25" />
 
@@ -318,12 +324,12 @@ const hasReference = Boolean(site.location.reference);
         </div>
       </div>
 
-      <div class="flex flex-col rounded-[2.25rem] border border-ink-900/8 bg-white p-7 shadow-[var(--shadow-card)] sm:p-9 lg:col-span-5">
-        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-100 text-gold-800">
+      <div class="flex flex-col rounded-[2.25rem] border border-ink-900/8 bg-white p-7 shadow-[var(--shadow-card)] sm:p-9 lg:col-span-5 dark:border-white/10 dark:bg-[#132436]">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-100 text-gold-800 dark:bg-gold-400/18 dark:text-gold-300">
           <Icon name="footprints" size={23} />
         </span>
-        <p class="eyebrow mt-6 text-gold-700">Primera vez</p>
-        <h3 class="mt-4 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.03em] text-denim-900">
+        <p class="eyebrow mt-6 text-gold-700 dark:text-gold-300">Primera vez</p>
+        <h3 class="mt-4 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.03em] text-denim-900 dark:text-[#f3ede0]">
           Te acompañamos <em class="font-light italic">hasta la puerta</em>.
         </h3>
 
@@ -334,8 +340,10 @@ const hasReference = Boolean(site.location.reference);
                 {index + 1}
               </span>
               <div>
-                <p class="font-semibold text-ink-900">{step.title}</p>
-                <p class="mt-1 text-sm leading-relaxed text-ink-600">
+                <p class="font-semibold text-ink-900 dark:text-[#f3ede0]">
+                  {step.title}
+                </p>
+                <p class="mt-1 text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                   {step.text}
                 </p>
               </div>
@@ -348,7 +356,7 @@ const hasReference = Boolean(site.location.reference);
             Planificar mi visita
             <Icon name="arrow-right" size={17} class="icon-arrow" />
           </a>
-          <p class="mt-3 text-center text-xs leading-relaxed text-ink-500">
+          <p class="mt-3 text-center text-xs leading-relaxed text-ink-500 dark:text-[#9eb2c6]">
             Sin costo ni compromiso. Solo nos gustaría conocerte.
           </p>
         </div>
@@ -357,16 +365,18 @@ const hasReference = Boolean(site.location.reference);
   </section>
 
   <!-- PREGUNTAS FRECUENTES -->
-  <section class="section bg-cream-100" id="preguntas">
+  <section class="section bg-cream-100 dark:bg-[#0f1d2e]" id="preguntas">
     <div class="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-4">
         <div class="lg:sticky lg:top-28">
-          <p class="eyebrow text-gold-700">Preguntas frecuentes</p>
-          <h2 class="display mt-5 text-[clamp(2.2rem,4.2vw,3.5rem)] text-denim-900">
+          <p class="eyebrow text-gold-700 dark:text-gold-300">
+            Preguntas frecuentes
+          </p>
+          <h2 class="display mt-5 text-[clamp(2.2rem,4.2vw,3.5rem)] text-denim-900 dark:text-[#f3ede0]">
             Todo lo que quizá te estás{' '}
-            <em class="text-denim-600">preguntando</em>.
+            <em class="text-denim-600 dark:text-gold-300">preguntando</em>.
           </h2>
-          <p class="mt-5 text-[1.02rem] leading-relaxed text-ink-600">
+          <p class="mt-5 text-[1.02rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
             Si tu duda no está aquí, escríbenos con confianza. Preferimos
             responder antes de que te quedes con la inquietud.
           </p>
@@ -375,15 +385,17 @@ const hasReference = Boolean(site.location.reference);
             <Icon name="arrow-up-right" size={15} />
           </a>
 
-          <div class="mt-8 rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)]">
-            <p class="text-[0.66rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
+          <div class="mt-8 rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] dark:border-white/10 dark:bg-[#132436]">
+            <p class="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-700 uppercase dark:text-gold-300">
               Nuestros horarios
             </p>
             <ul class="mt-3 space-y-2.5">
               {shortcuts.map((item) => (
                 <li class="flex items-baseline justify-between gap-3 text-sm">
-                  <span class="font-semibold text-ink-800">{item.value}</span>
-                  <span class="shrink-0 text-right text-ink-600">
+                  <span class="font-semibold text-ink-800 dark:text-[#f3ede0]">
+                    {item.value}
+                  </span>
+                  <span class="shrink-0 text-right text-ink-600 dark:text-[#a9bacb]">
                     {item.label}
                   </span>
                 </li>
@@ -396,21 +408,24 @@ const hasReference = Boolean(site.location.reference);
       <div class="lg:col-span-8">
         <FaqList
           items={site.visitFaqs}
-          class="rounded-[1.75rem] border border-ink-900/8 bg-white px-6 shadow-[var(--shadow-card)] sm:px-8"
+          class="rounded-[1.75rem] border border-ink-900/8 bg-white px-6 shadow-[var(--shadow-card)] sm:px-8 dark:border-white/10 dark:bg-[#132436]"
         />
       </div>
     </div>
   </section>
 
   <!-- PLANIFICA TU VISITA -->
-  <section class="section bg-cream-50" id="planifica">
+  <section class="section bg-cream-50 dark:bg-[#0b1623]" id="planifica">
     <div class="shell grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
       <div class="lg:col-span-5 lg:sticky lg:top-28">
-        <p class="eyebrow text-gold-700">Planifica tu visita</p>
-        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
-          Tu primer sábado, <em class="text-denim-600">sin nervios</em>.
+        <p class="eyebrow text-gold-700 dark:text-gold-300">
+          Planifica tu visita
+        </p>
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900 dark:text-[#f3ede0]">
+          Tu primer sábado,{' '}
+          <em class="text-denim-600 dark:text-gold-300">sin nervios</em>.
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+        <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
           Déjanos tus datos y cuéntanos cuándo te gustaría venir. Te
           escribiremos para confirmar tu visita y ayudarte con las indicaciones
           hasta la iglesia.
@@ -423,35 +438,35 @@ const hasReference = Boolean(site.location.reference);
             'Si vienes con niños, nos preparamos para recibirlos.',
             'No compartiremos tus datos con nadie más.'
           ].map((item) => (
-            <li class="flex items-start gap-3 text-[0.98rem] text-ink-700">
+            <li class="flex items-start gap-3 text-[0.98rem] text-ink-700 dark:text-[#d5e0ec]">
               <Icon
                 name="check"
                 size={18}
-                class="mt-0.5 shrink-0 text-gold-700"
+                class="mt-0.5 shrink-0 text-gold-700 dark:text-gold-300"
               />
               {item}
             </li>
           ))}
         </ul>
 
-        <div class="mt-8 flex items-center gap-4 rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)]">
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-denim-50 text-denim-700">
+        <div class="mt-8 flex items-center gap-4 rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] dark:border-white/10 dark:bg-[#132436]">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-denim-50 text-denim-700 dark:bg-denim-800 dark:text-gold-300">
             <Icon name="clock" size={20} />
           </span>
           <div>
-            <p class="text-[0.64rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
+            <p class="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-700 uppercase dark:text-gold-300">
               Te esperamos
             </p>
-            <p class="font-display text-lg leading-tight font-medium text-denim-900">
+            <p class="font-display text-lg leading-tight font-medium text-denim-900 dark:text-[#f3ede0]">
               Sábados · 9:00 Escuela Sabática · 10:30 Culto
             </p>
           </div>
         </div>
 
-        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.3rem] leading-snug text-denim-800 italic">
+        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.3rem] leading-snug text-denim-800 italic dark:text-cream-50">
           «Venid a mí todos los que estáis trabajados y cargados, y yo os haré
           descansar.»
-          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic">
+          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic dark:text-gold-300">
             Mateo 11:28
           </footer>
         </blockquote>

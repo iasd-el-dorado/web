@@ -1,5 +1,4 @@
 ---
-import AndeanBand from './AndeanBand.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import MountainLines from './MountainLines.astro';
@@ -42,7 +41,10 @@ const schedule = site.services.filter((service) =>
 ---
 
 <footer class="relative overflow-hidden bg-denim-950 text-cream-100">
-  <AndeanBand class="h-4 w-full text-gold-400/70" />
+  <div
+    class="h-px w-full bg-linear-to-r from-transparent via-gold-400/65 to-transparent"
+    aria-hidden="true"
+  ></div>
   <MountainLines class="pointer-events-none absolute -right-48 -bottom-28 w-[85rem] max-w-none text-cream-50/[0.07]" />
 
   <div class="shell relative grid gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-10">

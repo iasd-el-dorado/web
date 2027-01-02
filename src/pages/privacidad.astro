@@ -28,10 +28,10 @@ const updatedAt = 'diciembre de 2026';
     breadcrumb="Privacidad"
   />
 
-  <section class="section bg-cream-50">
+  <section class="section bg-cream-50 dark:bg-[#0b1623]">
     <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
-      <article class="prose-legal max-w-3xl lg:col-span-8">
-        <p class="text-sm font-medium text-ink-500">
+      <article class="prose-legal max-w-[36rem] lg:col-span-8">
+        <p class="text-sm font-medium text-ink-500 dark:text-[#9eb2c6]">
           Última actualización: {updatedAt}
         </p>
 
@@ -286,20 +286,20 @@ const updatedAt = 'diciembre de 2026';
 
       <aside class="space-y-5 lg:col-span-4">
         <div class="lg:sticky lg:top-28">
-          <div class="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] sm:p-7">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-denim-50 text-denim-700">
+          <div class="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] sm:p-7 dark:border-white/10 dark:bg-[#132436]">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-denim-50 text-denim-700 dark:bg-denim-800 dark:text-gold-300">
               <Icon name="shield-check" size={23} />
             </span>
-            <h2 class="mt-5 font-display text-[1.7rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+            <h2 class="mt-5 font-display text-[1.7rem] leading-tight font-medium tracking-[-0.02em] text-denim-900 dark:text-[#f3ede0]">
               En resumen
             </h2>
             <ul class="mt-4 space-y-3">
               {summary.map((item) => (
-                <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-600">
+                <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                   <Icon
                     name="check"
                     size={16}
-                    class="mt-0.5 shrink-0 text-gold-700"
+                    class="mt-0.5 shrink-0 text-gold-700 dark:text-gold-300"
                   />
                   <span>{item}</span>
                 </li>
@@ -307,7 +307,7 @@ const updatedAt = 'diciembre de 2026';
             </ul>
           </div>
 
-          <div class="mt-5 rounded-[1.75rem] bg-denim-900 p-6 text-cream-50 shadow-[var(--shadow-soft)] sm:p-7">
+          <div class="mt-5 rounded-[1.75rem] bg-denim-900 p-6 text-cream-50 shadow-[var(--shadow-soft)] sm:p-7 dark:ring-1 dark:ring-white/10">
             <p class="eyebrow text-gold-300">¿Tienes dudas?</p>
             <p class="mt-4 font-display text-[1.45rem] leading-snug font-medium text-cream-50">
               Conversemos sobre tus datos.

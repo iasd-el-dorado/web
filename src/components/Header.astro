@@ -10,13 +10,13 @@ const isActive = (href: string): boolean =>
 ---
 
 <div class="relative z-40 bg-denim-950 text-cream-100">
-  <div class="shell flex h-9 items-center justify-between gap-4 text-[0.7rem] font-medium tracking-[0.06em]">
+  <div class="shell flex h-9 items-center justify-between gap-4 text-xs font-medium tracking-[0.01em]">
     <p class="flex min-w-0 items-center gap-2">
       <Icon name="sun" size={14} class="shrink-0 text-gold-300" />
       <span class="truncate sm:hidden">Sábados · 9:00 y 10:30</span>
       <span class="hidden truncate sm:inline">{site.announcement}</span>
     </p>
-    <p class="flex shrink-0 items-center gap-1.5 text-cream-100/80 uppercase">
+    <p class="flex shrink-0 items-center gap-1.5 text-[0.7rem] tracking-[0.08em] text-cream-100/80 uppercase">
       <Icon name="map-pin" size={13} class="text-gold-300" />
       <span class="sm:hidden">El Dorado</span>
       <span class="hidden sm:inline">El Dorado · Quito</span>
@@ -37,7 +37,7 @@ const isActive = (href: string): boolean =>
         <span class="block font-display text-[1.15rem] leading-none font-medium tracking-[-0.02em] text-denim-900 dark:text-cream-50">
           El Dorado
         </span>
-        <span class="mt-1 block text-[0.6rem] leading-none font-semibold tracking-[0.2em] text-ink-600 uppercase dark:text-cream-100/70">
+        <span class="mt-1 block text-[0.7rem] leading-none font-semibold tracking-[0.16em] text-ink-600 uppercase dark:text-cream-100/70">
           Quito · Ecuador
         </span>
       </span>
@@ -108,12 +108,12 @@ const isActive = (href: string): boolean =>
     id="menu-movil"
     data-mobile-menu
     hidden
-    class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-ink-900/8 bg-cream-50 shadow-[0_30px_60px_-25px_rgb(14_28_43/0.45)] lg:hidden dark:border-white/10 dark:bg-denim-950"
+    class="absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-ink-900/8 bg-cream-50 shadow-[0_30px_60px_-25px_rgb(14_28_43/0.45)] lg:hidden dark:border-white/10 dark:bg-denim-950"
   >
-    <div class="shell py-6">
-      <p class="eyebrow text-gold-700">Explora</p>
+    <div class="shell py-6 pb-8">
+      <p class="eyebrow text-gold-700 dark:text-gold-300">Explora</p>
       <nav aria-label="Navegación móvil" class="mt-4">
-        <ul class="divide-y divide-ink-900/8 border-y border-ink-900/8">
+        <ul class="divide-y divide-ink-900/8 border-y border-ink-900/8 dark:divide-white/10 dark:border-white/10">
           {site.nav.map((item, index) => (
             <li>
               <a
@@ -123,7 +123,7 @@ const isActive = (href: string): boolean =>
                 class="group flex items-center justify-between py-4 font-display text-[1.7rem] leading-none font-medium tracking-[-0.025em] text-denim-900 transition-colors hover:text-denim-600 dark:text-cream-50 dark:hover:text-gold-300"
               >
                 <span>
-                  <span class="mr-4 font-sans text-xs font-semibold tracking-[0.16em] text-gold-700">
+                  <span class="mr-4 font-sans text-xs font-semibold tracking-[0.16em] text-gold-700 dark:text-gold-300">
                     0{index + 1}
                   </span>
                   {item.label}
@@ -131,7 +131,7 @@ const isActive = (href: string): boolean =>
                 <Icon
                   name="arrow-up-right"
                   size={20}
-                  class="text-ink-400 transition group-hover:text-denim-700"
+                  class="text-ink-400 transition group-hover:text-denim-700 dark:text-cream-100/60 dark:group-hover:text-gold-300"
                 />
               </a>
             </li>
@@ -176,7 +176,11 @@ const isActive = (href: string): boolean =>
       </div>
 
       <p class="mt-6 flex items-center gap-2 text-sm text-ink-600 dark:text-cream-100/75">
-        <Icon name="map-pin" size={16} class="text-gold-700" />
+        <Icon
+          name="map-pin"
+          size={16}
+          class="text-gold-700 dark:text-gold-300"
+        />
         {site.location.sector} · {site.location.city}
       </p>
     </div>

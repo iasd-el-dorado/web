@@ -161,9 +161,7 @@ Detalles:
 
 Todos son SVG inline o CSS, sin imágenes externas:
 
-- **`AndeanBand`** — franja de rombos y escalones andinos que corona secciones denim
-  (CtaBand, confirmaciones, pie de página, tarjeta OG). Usa `currentColor` con dorado
-  al 70–80 % de opacidad.
+- **Filete dorado superior** — línea fina horizontal (`h-px` / `h-[2px]` con degradado dorado o barra sólida `h-1 bg-gold-400`) que corona las secciones y tarjetas denim (`CtaBand`, confirmaciones, pie de página, tarjeta destacada de servicio, tarjeta OG). Sustituyó a la antigua franja repetida de rombos (`AndeanBand`) para reducir ruido visual y evitar recortes irregulares en esquinas redondeadas.
 - **`MountainLines`** — líneas topográficas de montañas en el fondo de héroes, páginas
   interiores y bloques denim, siempre a baja opacidad (`text-denim-700/[0.07–0.09]` o
   `text-cream-50/[0.07–0.09]`) y `pointer-events-none`.
@@ -259,7 +257,7 @@ Componentes: `ContactForm.astro` (Inicio y Contacto), `VisitForm.astro` (Visíta
   revisar…») y foco al primer campo inválido.
 - Botón de envío con estados: texto normal → spinner + «Enviando…» → vuelta al estado
   normal; el formulario se marca `aria-busy`.
-- Panel de éxito oscuro (`denim-900`) con `AndeanBand`, icono en círculo dorado,
+- Panel de éxito oscuro (`denim-900`) con filete dorado superior, icono en círculo dorado,
   saludo personalizado («Gracias, María.»), detalles del envío (fecha de la visita
   formateada; fondo y frecuencia en donación), nota de modo demostración (solo en
   local), botón para reiniciar y `tabindex="-1"` para recibir el foco.
@@ -284,7 +282,7 @@ Acordeón nativo `<details>/<summary>` dentro de una tarjeta blanca con divisore
 ### Bloques oscuros y `CtaBand`
 
 `CtaBand` es el cierre estándar de las páginas interiores: contenedor denim
-`denim-900` con radio grande, `AndeanBand` arriba, `MountainLines` abajo a la derecha,
+`denim-900` con radio grande, filete dorado superior degradado, `MountainLines` abajo a la derecha,
 símbolo oficial blanco a la derecha (visible desde `lg`) y contenido a la izquierda:
 eyebrow dorado, titular con acento dorado, párrafo y dos botones (dorado + fantasma).
 Siempre va precedida y seguida de su propio padding; no anidar en otra sección con
@@ -299,7 +297,7 @@ interiores; Inicio tiene su propio héroe editorial.
 
 ### Pie de página (`Footer.astro`)
 
-Fondo `denim-950`, `AndeanBand` dorado arriba, `MountainLines` de marca de agua.
+Fondo `denim-950`, filete dorado superior degradado, `MountainLines` de marca de agua.
 Cuatro columnas en `lg`: identidad (logotipo blanco, «El Dorado · Quito», texto y cita
 Mateo 11:28), «Explora», «Tu sábado con nosotros» (Escuela Sabática y culto) y
 «Hablemos» (ubicación, canales disponibles, botón «Déjanos un mensaje»).
@@ -388,7 +386,7 @@ canales usan `inline-block py-2` para ampliar su área táctil.
 
 `src/pages/og-card.astro` reproduce el sistema en 1200×630 px: panel izquierdo marfil
 con logotipo denim, eyebrow, titular «Hay un lugar para ti en El Dorado.», cursiva,
-horario del sábado y píldora denim con la URL; panel derecho denim con `AndeanBand`,
+horario del sábado y píldora denim con la URL; panel derecho denim con barra dorada superior,
 `SunMark`, `MountainLines`, símbolo oficial blanco, «El Dorado», «Quito · Ecuador» y
 «Programas · Visítanos · Donar». Se captura con `pnpm generate:og` (ver README).
 

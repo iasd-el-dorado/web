@@ -95,35 +95,46 @@ const faqJsonLd = {
     description="El diezmo y las ofrendas son una respuesta de gratitud a Dios y una forma concreta de sostener la predicación, acompañar a las familias y servir a nuestra comunidad. Aquí no se realizan cobros automáticos: registramos tu compromiso y coordinamos contigo la entrega."
     breadcrumb="Donar"
   >
-    <ul class="mt-6 space-y-2.5 text-sm text-ink-600">
+    <ul class="mt-6 space-y-2.5 text-sm text-ink-600 dark:text-[#c8d5e3]">
       <li class="flex items-start gap-2">
         <Icon
           name="shield-check"
           size={16}
-          class="mt-0.5 shrink-0 text-gold-700"
+          class="mt-0.5 shrink-0 text-gold-700 dark:text-gold-300"
         />
         Sin cobros automáticos ni datos de tarjeta
       </li>
       <li class="flex items-start gap-2">
-        <Icon name="heart" size={16} class="mt-0.5 shrink-0 text-gold-700" />
+        <Icon
+          name="heart"
+          size={16}
+          class="mt-0.5 shrink-0 text-gold-700 dark:text-gold-300"
+        />
         Totalmente voluntario
       </li>
       <li class="flex items-start gap-2">
-        <Icon name="check" size={16} class="mt-0.5 shrink-0 text-gold-700" />
+        <Icon
+          name="check"
+          size={16}
+          class="mt-0.5 shrink-0 text-gold-700 dark:text-gold-300"
+        />
         Tú eliges el destino de tu aporte
       </li>
     </ul>
   </PageHero>
 
   <!-- FONDOS -->
-  <section class="section bg-cream-50" id="fondos">
+  <section class="section bg-cream-50 dark:bg-[#0b1623]" id="fondos">
     <div class="shell">
       <div class="max-w-2xl">
-        <p class="eyebrow text-gold-700">Fondos y destinos</p>
-        <h2 class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900">
-          Elige qué quieres <em class="text-denim-600">impulsar</em>.
+        <p class="eyebrow text-gold-700 dark:text-gold-300">
+          Fondos y destinos
+        </p>
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900 dark:text-[#f3ede0]">
+          Elige qué quieres{' '}
+          <em class="text-denim-600 dark:text-gold-300">impulsar</em>.
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+        <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
           Cada aporte tiene un propósito. Puedes indicarnos el destino que
           prefieras y, si tienes una carga específica, cuéntanoslo en el
           formulario.
@@ -134,7 +145,7 @@ const faqJsonLd = {
         {site.donations.funds.map((fund, index) => {
           const style = fundStyles[index % fundStyles.length]!;
           return (
-            <article class="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/8 bg-white p-7 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-soft)] sm:p-8">
+            <article class="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/8 bg-white p-7 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-soft)] sm:p-8 dark:border-white/10 dark:bg-[#132436]">
               <span
                 class:list={['absolute inset-x-0 top-0 h-1.5', style.bar]}
                 aria-hidden="true"
@@ -149,20 +160,20 @@ const faqJsonLd = {
                   <Icon name={fund.icon} size={24} />
                 </span>
                 <span
-                  class="font-display text-[2.4rem] leading-none font-light text-ink-400"
+                  class="font-display text-[2.4rem] leading-none font-light text-ink-400 dark:text-[#8ea3b8]"
                   aria-hidden="true"
                 >
                   0{index + 1}
                 </span>
               </div>
 
-              <h3 class="mt-6 font-display text-[1.9rem] leading-[1.05] font-medium tracking-[-0.025em] text-denim-900">
+              <h3 class="mt-6 font-display text-[1.9rem] leading-[1.05] font-medium tracking-[-0.025em] text-denim-900 dark:text-[#f3ede0]">
                 {fund.name}
               </h3>
-              <p class="mt-2 font-display text-[1.1rem] leading-snug text-denim-700 italic">
+              <p class="mt-2 font-display text-[1.1rem] leading-snug text-denim-700 italic dark:text-gold-300">
                 {fund.summary}
               </p>
-              <p class="mt-3 text-[0.96rem] leading-relaxed text-ink-600">
+              <p class="mt-3 text-[0.96rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                 {fund.detail}
               </p>
 
@@ -180,16 +191,16 @@ const faqJsonLd = {
         })}
       </div>
 
-      <div class="mt-6 flex flex-col gap-4 rounded-[1.75rem] border border-gold-200 bg-gold-100/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <div class="mt-6 flex flex-col gap-4 rounded-[1.75rem] border border-gold-200 bg-gold-100/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 dark:border-gold-400/25 dark:bg-gold-400/10">
         <div class="flex items-start gap-4">
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-gold-800 shadow-[var(--shadow-card)]">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-gold-800 shadow-[var(--shadow-card)] dark:bg-gold-400/20 dark:text-gold-300">
             <Icon name="gift" size={20} />
           </span>
           <div>
-            <p class="font-semibold text-ink-900">
+            <p class="font-semibold text-ink-900 dark:text-[#f3ede0]">
               ¿Prefieres servir con tu tiempo o donar en especie?
             </p>
-            <p class="mt-1 max-w-2xl text-sm leading-relaxed text-ink-600">
+            <p class="mt-1 max-w-2xl text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
               También puedes colaborar como voluntario o con alimentos, ropa o
               útiles según la necesidad del momento. Escríbenos y te conectamos
               con el equipo correspondiente.
@@ -205,20 +216,24 @@ const faqJsonLd = {
   </section>
 
   <!-- CÓMO FUNCIONA -->
-  <section class="section bg-cream-100" id="como-funciona">
+  <section class="section bg-cream-100 dark:bg-[#0f1d2e]" id="como-funciona">
     <div class="shell">
       <div class="grid gap-12 lg:grid-cols-12 lg:gap-14">
         <div class="lg:col-span-5">
-          <p class="eyebrow text-gold-700">Cómo funciona</p>
-          <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
-            Dar es sencillo, <em class="text-denim-600">sin complicaciones</em>.
+          <p class="eyebrow text-gold-700 dark:text-gold-300">Cómo funciona</p>
+          <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900 dark:text-[#f3ede0]">
+            Dar es sencillo,{' '}
+            <em class="text-denim-600 dark:text-gold-300">
+              sin complicaciones
+            </em>
+            .
           </h2>
-          <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
             No tienes que crear una cuenta ni ingresar datos de pago. Solo
             cuéntanos cómo te gustaría colaborar y una persona de nuestro equipo
             se pondrá en contacto contigo.
           </p>
-          <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-600">
+          <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
             {site.donations.treasurerNote}
           </p>
 
@@ -234,30 +249,30 @@ const faqJsonLd = {
 
         <div class="space-y-4 lg:col-span-7">
           {steps.map((step, index) => (
-            <div class="group flex gap-5 rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-7 sm:p-8">
+            <div class="group flex gap-5 rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-7 sm:p-8 dark:border-white/10 dark:bg-[#132436] dark:hover:border-gold-400/40">
               <div class="flex flex-col items-center gap-3">
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50 dark:bg-denim-800 dark:text-gold-300 dark:group-hover:bg-gold-400 dark:group-hover:text-ink-900">
                   <Icon name={step.icon} size={22} />
                 </span>
                 <span
-                  class="font-display text-sm font-semibold text-ink-500"
+                  class="font-display text-sm font-semibold text-ink-500 dark:text-[#9eb2c6]"
                   aria-hidden="true"
                 >
                   0{index + 1}
                 </span>
               </div>
               <div>
-                <h3 class="font-display text-[1.6rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+                <h3 class="font-display text-[1.6rem] leading-tight font-medium tracking-[-0.02em] text-denim-900 dark:text-[#f3ede0]">
                   {step.title}
                 </h3>
-                <p class="mt-2 text-[0.98rem] leading-relaxed text-ink-600">
+                <p class="mt-2 text-[0.98rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
                   {step.text}
                 </p>
               </div>
             </div>
           ))}
 
-          <div class="flex items-start gap-4 rounded-[1.75rem] bg-denim-900 p-6 text-cream-50 shadow-[var(--shadow-soft)] sm:p-7">
+          <div class="flex items-start gap-4 rounded-[1.75rem] bg-denim-900 p-6 text-cream-50 shadow-[var(--shadow-soft)] sm:p-7 dark:ring-1 dark:ring-white/10">
             <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-400 text-ink-900">
               <Icon name="shield-check" size={21} />
             </span>
@@ -278,14 +293,14 @@ const faqJsonLd = {
 
       <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {trustItems.map((item) => (
-          <div class="rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)]">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-100 text-gold-800">
+          <div class="rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] dark:border-white/10 dark:bg-[#132436]">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-100 text-gold-800 dark:bg-gold-400/18 dark:text-gold-300">
               <Icon name={item.icon} size={19} />
             </span>
-            <h3 class="mt-4 font-display text-[1.25rem] leading-tight font-medium tracking-[-0.015em] text-denim-900">
+            <h3 class="mt-4 font-display text-[1.25rem] leading-tight font-medium tracking-[-0.015em] text-denim-900 dark:text-[#f3ede0]">
               {item.title}
             </h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-ink-600">
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
               {item.text}
             </p>
           </div>
@@ -295,14 +310,17 @@ const faqJsonLd = {
   </section>
 
   <!-- FORMULARIO DE COMPROMISO -->
-  <section class="section bg-cream-50" id="compromiso">
+  <section class="section bg-cream-50 dark:bg-[#0b1623]" id="compromiso">
     <div class="shell grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
       <div class="lg:col-span-5 lg:sticky lg:top-28">
-        <p class="eyebrow text-gold-700">Compromiso de donación</p>
-        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900">
-          Tu compromiso, <em class="text-denim-600">a tu ritmo</em>.
+        <p class="eyebrow text-gold-700 dark:text-gold-300">
+          Compromiso de donación
+        </p>
+        <h2 class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900 dark:text-[#f3ede0]">
+          Tu compromiso,{' '}
+          <em class="text-denim-600 dark:text-gold-300">a tu ritmo</em>.
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+        <p class="mt-5 text-lg leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
           Completa el formulario y el equipo de tesorería te contactará para
           coordinar la entrega. No estás haciendo un pago ahora: solo nos
           compartes tu intención para acompañarte.
@@ -315,21 +333,21 @@ const faqJsonLd = {
             'Te contactamos por el correo o WhatsApp que indiques.',
             'Puedes cambiar o cancelar tu compromiso al conversar con nosotros.'
           ].map((item) => (
-            <li class="flex items-start gap-3 text-[0.98rem] text-ink-700">
+            <li class="flex items-start gap-3 text-[0.98rem] text-ink-700 dark:text-[#d5e0ec]">
               <Icon
                 name="check"
                 size={18}
-                class="mt-0.5 shrink-0 text-gold-700"
+                class="mt-0.5 shrink-0 text-gold-700 dark:text-gold-300"
               />
               {item}
             </li>
           ))}
         </ul>
 
-        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.3rem] leading-snug text-denim-800 italic">
+        <blockquote class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.3rem] leading-snug text-denim-800 italic dark:text-cream-50">
           «Cada uno dé como propuso en su corazón: no con tristeza, ni por
           necesidad, porque Dios ama al dador alegre.»
-          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic">
+          <footer class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic dark:text-gold-300">
             2 Corintios 9:7
           </footer>
         </blockquote>
@@ -342,16 +360,18 @@ const faqJsonLd = {
   </section>
 
   <!-- PREGUNTAS FRECUENTES -->
-  <section class="section bg-cream-100" id="preguntas">
+  <section class="section bg-cream-100 dark:bg-[#0f1d2e]" id="preguntas">
     <div class="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-4">
         <div class="lg:sticky lg:top-28">
-          <p class="eyebrow text-gold-700">Preguntas frecuentes</p>
-          <h2 class="display mt-5 text-[clamp(2.2rem,4.2vw,3.5rem)] text-denim-900">
+          <p class="eyebrow text-gold-700 dark:text-gold-300">
+            Preguntas frecuentes
+          </p>
+          <h2 class="display mt-5 text-[clamp(2.2rem,4.2vw,3.5rem)] text-denim-900 dark:text-[#f3ede0]">
             Lo que quizá quieres saber{' '}
-            <em class="text-denim-600">antes de dar</em>.
+            <em class="text-denim-600 dark:text-gold-300">antes de dar</em>.
           </h2>
-          <p class="mt-5 text-[1.02rem] leading-relaxed text-ink-600">
+          <p class="mt-5 text-[1.02rem] leading-relaxed text-ink-600 dark:text-[#c8d5e3]">
             La transparencia también es parte de la generosidad. Si tienes otra
             duda, escríbenos y la resolvemos contigo.
           </p>
@@ -365,7 +385,7 @@ const faqJsonLd = {
       <div class="lg:col-span-8">
         <FaqList
           items={site.donations.faqs}
-          class="rounded-[1.75rem] border border-ink-900/8 bg-white px-6 shadow-[var(--shadow-card)] sm:px-8"
+          class="rounded-[1.75rem] border border-ink-900/8 bg-white px-6 shadow-[var(--shadow-card)] sm:px-8 dark:border-white/10 dark:bg-[#132436]"
         />
       </div>
     </div>
